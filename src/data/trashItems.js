@@ -68,7 +68,7 @@ export const TRASH_ITEMS = [
     name: 'Daun Kering',
     category: 'organik',
     image: './assets/sampah/organik/dry-leaf.png',
-    preferredRooms: ['living_room', 'kitchen'],
+    preferredRooms: ['outer_house'],
     contaminationImpact:
       'Daun kering seharusnya masuk kompos sebagai unsur karbon; jika dibuang ke wadah lain, bahan organik terbuang percuma ke TPA.',
   },
@@ -115,7 +115,7 @@ export const TRASH_ITEMS = [
     name: 'Kardus Bekas Bersih',
     category: 'non-organik',
     image: './assets/sampah/non-organik/cardboard-box.png',
-    preferredRooms: ['living_room', 'bedroom'],
+    preferredRooms: ['living_room', 'outer_house'],
     contaminationImpact:
       'Kardus bersih yang dibuang ke organik atau residu kehilangan nilai daur ulangnya dan langsung menambah volume sampah di TPA.',
   },
@@ -161,7 +161,7 @@ export const TRASH_ITEMS = [
     name: 'Botol Kaca Kosong',
     category: 'non-organik',
     image: './assets/sampah/non-organik/empty-glass-bottle.png',
-    preferredRooms: ['kitchen', 'bathroom', 'living_room'],
+    preferredRooms: ['kitchen', 'bedroom', 'living_room'],
     contaminationImpact:
       'Kaca bersih yang masuk ke residu atau organik tidak dapat dilebur ulang dan membahayakan proses sortir manual.',
   },

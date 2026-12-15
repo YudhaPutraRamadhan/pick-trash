@@ -7,6 +7,18 @@ export const SCENE_BACKGROUNDS = {
 
 export const ROOMS = [
   {
+    id: 'outer_house',
+    name: 'Depan Rumah',
+    image: './assets/bg/outer-house.jpg',
+    slots: [
+      { id: 'oh-driveway', top: 82, left: 10, sizePct: 7 },
+      { id: 'oh-grass-left', top: 86, left: 26, sizePct: 7.5 },
+      { id: 'oh-grass-mid', top: 87, left: 52, sizePct: 7.5 },
+      { id: 'oh-steps', top: 84, left: 82, sizePct: 7 },
+      { id: 'oh-porch', top: 76, left: 85, sizePct: 6.5 },
+    ],
+  },
+  {
     id: 'living_room',
     name: 'Ruang Tamu',
     image: './assets/bg/living-room.jpg',

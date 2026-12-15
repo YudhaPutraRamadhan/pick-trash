@@ -17,16 +17,16 @@ export const DAY_SCENARIOS = {
     itemCount: 4,
     morningDialogs: [
       {
-        speaker: 'Kak Raka (Pendamping Kos)',
-        text: 'Selamat pagi! Mulai hari ini kita akan membiasakan diri memilah sampah rumah tangga sebelum diangkut petugas kebersihan.',
+        speaker: 'Raka (Teman Sekontrakan)',
+        text: 'Pagi! Eh, inget nggak kemarin Pak RT ngirim 4 tong sampah warna-warni buat kontrakan kita? Biar nggak numpuk kayak minggu lalu, mulai hari ini kita pilah bareng yuk.',
       },
       {
-        speaker: 'Kak Raka (Pendamping Kos)',
-        text: 'Ada 4 wadah: Organik (sisa makanan/daun), Non-organik/Daur Ulang (plastik, kertas, kaleng, kaca bersih), Residu (kotor/berminyak/sulit didaur ulang), dan B3/Elektronik.',
+        speaker: 'Raka (Teman Sekontrakan)',
+        text: 'Simpelnya sih ada Organik buat sisa makanan atau daun, Non-organik buat plastik, kertas, kaleng, dan kaca yang masih bersih, Residu buat yang kotor/berminyak, sama B3 khusus baterai atau barang elektronik rusak.',
       },
       {
-        speaker: 'Kak Raka (Pendamping Kos)',
-        text: 'Sistem tidak akan menegur langsung saat kamu membuang sampah. Petugas baru mengangkutnya besok pagi, dan laporan dampaknya keluar lusa. Yuk cek seluruh ruangan!',
+        speaker: 'Raka (Teman Sekontrakan)',
+        text: 'Tenang aja, nggak ada yang ngawasin langsung pas kita buang. Tapi sampah hari ini baru diangkut petugas besok pagi, dan kabar dari mereka biasanya baru masuk lusa pagi. Aku berangkat kuliah dulu ya, tolong sekalian cek ruangan!',
       },
     ],
   },
@@ -37,12 +37,12 @@ export const DAY_SCENARIOS = {
     itemCount: 5,
     morningDialogs: [
       {
-        speaker: 'Notifikasi Pagi',
-        text: 'Petugas kebersihan baru saja mengangkut kantong sampah Hari ke-1 ke fasilitas sortir. Laporan hasil pengolahannya akan tiba besok pagi!',
+        speaker: 'Info Pagi',
+        text: 'Truk kebersihan baru saja lewat mengangkut kantong sampah kemarin ke tempat sortir. Hasil pengolahannya bakal dikabari besok pagi.',
       },
       {
-        speaker: 'Kak Raka (Pendamping Kos)',
-        text: 'Hari ini mulai ada sampah berkategori Residu—seperti bungkus berlapiskan foil, kardus berminyak, styrofoam, atau tisu bekas. Hati-hati membedakannya dari daur ulang bersih, ya!',
+        speaker: 'Raka (Teman Sekontrakan)',
+        text: 'Eh, semalam aku habis pesan makan sama jajan, kayaknya masih ada bekas bungkus foil, kotak berminyak, atau tisu bekas di dalam. Hati-hati ketuker sama yang daur ulang bersih ya, soalnya itu masuknya Residu.',
       },
     ],
   },
@@ -53,8 +53,8 @@ export const DAY_SCENARIOS = {
     itemCount: 5,
     morningDialogs: [
       {
-        speaker: 'Kak Raka (Pendamping Kos)',
-        text: 'Mulai hari ini ada barang elektronik rusak atau bahan berbahaya (B3) seperti baterai bekas dan lampu pecah. Pastikan tidak tercampur dengan sampah biasa!',
+        speaker: 'Raka (Teman Sekontrakan)',
+        text: 'Btw, tadi aku nemu baterai habis, kabel rusak, sama lampu yang sempat pecah kemarin. Jangan sampai kecampur ke kantong biasa ya, langsung masukin ke wadah B3 aja biar aman.',
       },
     ],
   },
@@ -86,8 +86,8 @@ export const DAY_SCENARIOS = {
     itemCount: 6,
     morningDialogs: [
       {
-        speaker: 'Kak Raka (Pendamping Kos)',
-        text: 'Ini hari terakhir pemilahan Minggu ke-1. Jika kondisi lingkungan tetap aman, minggu depan kita akan mengolah sampah bersih yang sudah terkumpul!',
+        speaker: 'Raka (Teman Sekontrakan)',
+        text: 'Hari ketujuh nih! Kalau minggu ini aman dan nggak bikin masalah di tempat sortir, minggu depan kita olah bareng sampah organik sama botol plastik bersih yang udah kekumpul.',
       },
     ],
   },
