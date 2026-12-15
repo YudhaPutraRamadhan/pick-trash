@@ -1,4 +1,5 @@
 export const SCENE_BACKGROUNDS = {
+  perumahan: './assets/bg/perumahan.jpg',
   outer_house: './assets/bg/outer-house.jpg',
   report_positive: './assets/bg/daily-progress-completed.jpg',
   report_negative: './assets/bg/daily-progress-uncompleted.jpg',

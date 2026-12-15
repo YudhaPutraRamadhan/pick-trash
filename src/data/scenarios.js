@@ -9,6 +9,24 @@ export const WEEK2_GOALS = {
   plasticBottleTarget: 2,
 };
 
+export const PROLOGUE_SCENES = [
+  {
+    bg: 'perumahan',
+    speaker: 'Narasi',
+    text: 'Selamat datang di kawasan Perumahan Harmoni. Kamu adalah seorang mahasiswa yang baru beberapa bulan menyewa rumah kontrakan di sini bersama temanmu, Raka.',
+  },
+  {
+    bg: 'perumahan',
+    speaker: 'Narasi',
+    text: 'Belakangan ini, lingkungan perumahan mulai kewalahan menghadapi penumpukan sampah rumah tangga. Petugas kebersihan sering mengeluh karena sampah tercampur dan sulit disortir.',
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Narasi',
+    text: 'Mulai minggu ini, setiap rumah diminta memilah sampah ke dalam 4 wadah terpisah sebelum diangkut petugas keesokan paginya. Sanggupkah kamu menjaga rumah tetap bersih tanpa mencemari lingkungan?',
+  },
+];
+
 export const DAY_SCENARIOS = {
   1: {
     day: 1,
@@ -17,14 +35,17 @@ export const DAY_SCENARIOS = {
     itemCount: 4,
     morningDialogs: [
       {
+        bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
         text: 'Pagi! Eh, inget nggak kemarin Pak RT ngirim 4 tong sampah warna-warni buat kontrakan kita? Biar nggak numpuk kayak minggu lalu, mulai hari ini kita pilah bareng yuk.',
       },
       {
+        bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
         text: 'Simpelnya sih ada Organik buat sisa makanan atau daun, Non-organik buat plastik, kertas, kaleng, dan kaca yang masih bersih, Residu buat yang kotor/berminyak, sama B3 khusus baterai atau barang elektronik rusak.',
       },
       {
+        bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
         text: 'Tenang aja, nggak ada yang ngawasin langsung pas kita buang. Tapi sampah hari ini baru diangkut petugas besok pagi, dan kabar dari mereka biasanya baru masuk lusa pagi. Aku berangkat kuliah dulu ya, tolong sekalian cek ruangan!',
       },
@@ -37,10 +58,12 @@ export const DAY_SCENARIOS = {
     itemCount: 5,
     morningDialogs: [
       {
-        speaker: 'Info Pagi',
-        text: 'Truk kebersihan baru saja lewat mengangkut kantong sampah kemarin ke tempat sortir. Hasil pengolahannya bakal dikabari besok pagi.',
+        bg: 'outer_house',
+        speaker: 'Petugas Kebersihan',
+        text: 'Pagi! Kantong sampah kemarin sudah saya angkut ke fasilitas sortir ya. Nanti hasilnya baru ketahuan besok pagi setelah dicek tim pengolahan.',
       },
       {
+        bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
         text: 'Eh, semalam aku habis pesan makan sama jajan, kayaknya masih ada bekas bungkus foil, kotak berminyak, atau tisu bekas di dalam. Hati-hati ketuker sama yang daur ulang bersih ya, soalnya itu masuknya Residu.',
       },
@@ -53,6 +76,7 @@ export const DAY_SCENARIOS = {
     itemCount: 5,
     morningDialogs: [
       {
+        bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
         text: 'Btw, tadi aku nemu baterai habis, kabel rusak, sama lampu yang sempat pecah kemarin. Jangan sampai kecampur ke kantong biasa ya, langsung masukin ke wadah B3 aja biar aman.',
       },
@@ -86,6 +110,7 @@ export const DAY_SCENARIOS = {
     itemCount: 6,
     morningDialogs: [
       {
+        bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
         text: 'Hari ketujuh nih! Kalau minggu ini aman dan nggak bikin masalah di tempat sortir, minggu depan kita olah bareng sampah organik sama botol plastik bersih yang udah kekumpul.',
       },
