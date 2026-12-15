@@ -12,18 +12,18 @@ export const WEEK2_GOALS = {
 export const PROLOGUE_SCENES = [
   {
     bg: 'perumahan',
-    speaker: 'Narasi',
-    text: 'Selamat datang di kawasan Perumahan Harmoni. Kamu adalah seorang mahasiswa yang baru beberapa bulan menyewa rumah kontrakan di sini bersama temanmu, Raka.',
+    speaker: 'Monolog',
+    text: 'Pagi di komplek ini selalu dimulai dengan suara pagar besi yang berderit dan bau kopi hangat dari dapur tetangga. Di balik deretan atap yang rapi ini, aku dan Raka menumpang hidup di sebuah kontrakan kecil sambil mengejar sisa-sisa semester.',
   },
   {
     bg: 'perumahan',
-    speaker: 'Narasi',
-    text: 'Belakangan ini, lingkungan perumahan mulai kewalahan menghadapi penumpukan sampah rumah tangga. Petugas kebersihan sering mengeluh karena sampah tercampur dan sulit disortir.',
+    speaker: 'Monolog',
+    text: 'Namun belakangan, sudut-sudut jalan mulai kehilangan tenangnya. Kantong plastik hitam menumpuk terlalu lama di depan pagar, meninggalkan bau asam yang diam-diam mengingatkan bahwa apa yang kita buang tak pernah benar-benar hilang.',
   },
   {
     bg: 'outer_house',
-    speaker: 'Narasi',
-    text: 'Mulai minggu ini, setiap rumah diminta memilah sampah ke dalam 4 wadah terpisah sebelum diangkut petugas keesokan paginya. Sanggupkah kamu menjaga rumah tetap bersih tanpa mencemari lingkungan?',
+    speaker: 'Monolog',
+    text: 'Kemarin sore, empat wadah berbeda warna diletakkan di teras depan. Mulai pagi ini, setiap sisa yang keluar dari rumah ini punya jalannya masing-masing—dan akulah yang menentukan ke mana mereka berakhir.',
   },
 ];
 
