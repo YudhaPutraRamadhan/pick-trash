@@ -380,7 +380,7 @@ export const DAY_SCENARIOS = {
         showTutorialItem: 'leftover-bread',
         requireTutorialSort: 'leftover-bread',
         speaker: 'Player',
-        text: 'Tapi masuk ke jenis sampah apa ya... (Klik sisa roti di meja untuk memilih wadah)',
+        text: 'Tapi masuk ke jenis sampah apa ya...',
         chars: [{ id: 'player', expression: 'thinking', position: 'right', active: true }],
       },
       {

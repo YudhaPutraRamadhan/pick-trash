@@ -7,6 +7,7 @@ import {
   continueAfterReport,
   createNewGameState,
   enterWeek2,
+  finishEveningDialogue,
   recordItemSort,
   triggerBadEnding,
   triggerWinEnding,
@@ -15,6 +16,7 @@ import { AUTO_SAVE_SLOT, saveGameToSlot } from './utils/storage.js';
 import MainMenu from './components/MainMenu.jsx';
 import LoadSaveModal from './components/LoadSaveModal.jsx';
 import DialogueBox from './components/DialogueBox.jsx';
+import DayTransitionScreen from './components/DayTransitionScreen.jsx';
 import RoomExplorer from './components/RoomExplorer.jsx';
 import BinModal from './components/BinModal.jsx';
 import ReportScene from './components/ReportScene.jsx';
@@ -122,7 +124,7 @@ export default function App() {
       }
 
       if (prev.phase === 'evening_dialogue') {
-        return advanceToNextDay({
+        return finishEveningDialogue({
           ...prev,
           conversationLog: updatedLog,
         });
@@ -291,6 +293,22 @@ export default function App() {
       );
     }
 
+    if (gameState.phase === 'day_end_choice') {
+      const sortedToday =
+        gameState.dailyHistory?.[String(gameState.currentDay)]?.itemsSorted
+          ?.length || 0;
+      return (
+        <DayTransitionScreen
+          currentDay={gameState.currentDay}
+          sortedCount={sortedToday}
+          onContinueNextDay={() =>
+            setGameState((prev) => advanceToNextDay(prev))
+          }
+          onReturnMenu={() => setScreen('menu')}
+        />
+      );
+    }
+
     if (gameState.phase === 'morning_report') {
       return (
         <ReportScene
@@ -317,7 +335,7 @@ export default function App() {
               setGameState((prev) => ({ ...prev, currentRoom: roomId }))
             }
             onSelectSpawn={(spawn) => setSelectedSpawn(spawn)}
-            onFinishDay={() => setGameState((prev) => advanceToNextDay(prev))}
+            onFinishDay={() => setGameState((prev) => finishEveningDialogue(prev))}
             onOpenSave={() => setSaveModalMode('save')}
             onReturnMenu={() => setScreen('menu')}
           />

@@ -189,6 +189,18 @@ export function buildEvaluationReport(dailyHistory, targetDay) {
 }
 
 /**
+ * Mengakhiri dialog malam dan masuk ke layar pilihan jeda antar-hari (blank_screen).
+ */
+export function finishEveningDialogue(state) {
+  return {
+    ...state,
+    phase: 'day_end_choice',
+    dialogueSteps: [],
+    dialogueIndex: 0,
+  };
+}
+
+/**
  * Memajukan permainan ke hari berikutnya (atau rekap akhir Minggu 1 -> Minggu 2).
  */
 export function advanceToNextDay(state) {

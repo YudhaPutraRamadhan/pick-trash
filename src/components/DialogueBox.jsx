@@ -31,25 +31,93 @@ export default function DialogueBox({
   onAdvance,
   onClickTutorialItem,
 }) {
+  const [renderedStep, setRenderedStep] = useState(step);
+  const [renderedKey, setRenderedKey] = useState(stepKey);
+  const [fadeOverlayActive, setFadeOverlayActive] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [roomIntroName, setRoomIntroName] = useState('');
   const [displayedLen, setDisplayedLen] = useState(0);
-  const [isFading, setIsFading] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
-  const [popupRoomName, setPopupRoomName] = useState('');
   const logBodyRef = useRef(null);
+  const isFirstMountRef = useRef(true);
+
+  // BUG-01 & BUG-05:
+  // 1) Fade out scene lama -> blank_screen 0.5 detik -> swap ke scene baru -> fade in
+  // 2) Jika step baru punya roomPopup, tampilkan banner tengah layar selama 1 detik sebelum karakter & dialog muncul
+  useEffect(() => {
+    if (!step) return undefined;
+
+    const timers = [];
+    const scheduleRoomIntro = (targetStep) => {
+      if (targetStep.roomPopup) {
+        const roomName = ROOMS_BY_ID[targetStep.roomPopup]?.name || targetStep.roomPopup;
+        setRoomIntroName(roomName);
+        setIsTransitioning(true);
+        timers.push(
+          setTimeout(() => {
+            setRoomIntroName('');
+            setIsTransitioning(false);
+          }, 1050)
+        );
+      } else {
+        setRoomIntroName('');
+        setIsTransitioning(false);
+      }
+    };
+
+    if (isFirstMountRef.current) {
+      isFirstMountRef.current = false;
+      setRenderedStep(step);
+      setRenderedKey(stepKey);
+      scheduleRoomIntro(step);
+      return () => timers.forEach(clearTimeout);
+    }
+
+    if (step.transition === 'fade') {
+      setIsTransitioning(true);
+      setFadeOverlayActive(true); // Fade out 300ms
+      // 300ms fade-out + 500ms blank_screen hold = 800ms
+      timers.push(
+        setTimeout(() => {
+          setRenderedStep(step);
+          setRenderedKey(stepKey);
+          setDisplayedLen(0);
+          setFadeOverlayActive(false); // Fade in 300ms
+          timers.push(
+            setTimeout(() => {
+              scheduleRoomIntro(step);
+            }, 260)
+          );
+        }, 800)
+      );
+    } else {
+      setFadeOverlayActive(false);
+      setRenderedStep(step);
+      setRenderedKey(stepKey);
+      scheduleRoomIntro(step);
+    }
+
+    return () => timers.forEach(clearTimeout);
+  }, [stepKey, step]);
 
   const fullText = useMemo(() => {
-    if (!step?.text) return '';
-    return step.text.replaceAll(
+    if (!renderedStep?.text) return '';
+    return renderedStep.text.replaceAll(
       '{lastChosenBinLabel}',
       lastChosenBinLabel || 'pilihanmu'
     );
-  }, [step, lastChosenBinLabel]);
+  }, [renderedStep, lastChosenBinLabel]);
 
   const isTypingDone = displayedLen >= fullText.length;
+  const isSceneHiddenForIntro = Boolean(roomIntroName) || fadeOverlayActive;
 
-  // Typewriter effect per stepKey
+  // Typewriter berjalan setelah transisi & room intro selesai
   useEffect(() => {
+    if (isTransitioning || roomIntroName) {
+      setDisplayedLen(0);
+      return undefined;
+    }
     setDisplayedLen(0);
     if (!fullText) return undefined;
 
@@ -64,49 +132,24 @@ export default function DialogueBox({
     }, 16);
 
     return () => clearInterval(interval);
-  }, [stepKey, fullText]);
+  }, [renderedKey, fullText, isTransitioning, roomIntroName]);
 
-  // Fade transition & Room pop-up trigger on step change
-  useEffect(() => {
-    if (!step) return undefined;
-    let fadeTimer;
-    let popupTimer;
-
-    if (step.transition === 'fade') {
-      setIsFading(true);
-      fadeTimer = setTimeout(() => setIsFading(false), 380);
-    } else {
-      setIsFading(false);
-    }
-
-    if (step.roomPopup) {
-      const roomName = ROOMS_BY_ID[step.roomPopup]?.name || step.roomPopup;
-      setPopupRoomName(roomName);
-      popupTimer = setTimeout(() => setPopupRoomName(''), 2600);
-    } else {
-      setPopupRoomName('');
-    }
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(popupTimer);
-    };
-  }, [stepKey, step]);
-
-  // Auto Next timer (berhenti saat modal/log terbuka atau saat step membutuhkan klik tutorial)
+  // Auto Next timer (berhenti saat transisi, room intro, modal, atau tutorial sort)
   useEffect(() => {
     if (
       !autoPlay ||
       !isTypingDone ||
+      isTransitioning ||
+      roomIntroName ||
       isModalBlocked ||
       logOpen ||
       menuOpen ||
-      step?.requireTutorialSort
+      renderedStep?.requireTutorialSort
     ) {
       return undefined;
     }
 
-    const delayMs = step?.isSilentBeat
+    const delayMs = renderedStep?.isSilentBeat
       ? 1500
       : Math.min(3600, Math.max(1600, 1100 + fullText.length * 22));
 
@@ -118,10 +161,12 @@ export default function DialogueBox({
   }, [
     autoPlay,
     isTypingDone,
+    isTransitioning,
+    roomIntroName,
     isModalBlocked,
     logOpen,
     menuOpen,
-    step,
+    renderedStep,
     fullText.length,
     onAdvance,
   ]);
@@ -133,42 +178,51 @@ export default function DialogueBox({
         if (e.key === 'Escape' && logOpen) setLogOpen(false);
         return;
       }
+      if (isTransitioning || roomIntroName) return;
+
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         if (!isTypingDone) {
           setDisplayedLen(fullText.length);
-        } else if (!step?.requireTutorialSort) {
+        } else if (!renderedStep?.requireTutorialSort) {
           onAdvance();
         }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isModalBlocked, logOpen, isTypingDone, fullText.length, step, onAdvance]);
+  }, [
+    isModalBlocked,
+    logOpen,
+    isTransitioning,
+    roomIntroName,
+    isTypingDone,
+    fullText.length,
+    renderedStep,
+    onAdvance,
+  ]);
 
-  // Auto-scroll Log Percakapan ke bawah saat dibuka
   useEffect(() => {
     if (logOpen && logBodyRef.current) {
       logBodyRef.current.scrollTop = logBodyRef.current.scrollHeight;
     }
   }, [logOpen]);
 
-  if (!step) return null;
+  if (!renderedStep) return null;
 
   const handleStageClick = () => {
     if (menuOpen) {
       setMenuOpen(false);
       return;
     }
-    if (isModalBlocked || logOpen) return;
+    if (isModalBlocked || logOpen || isTransitioning || roomIntroName) return;
 
     if (!isTypingDone) {
       setDisplayedLen(fullText.length);
       return;
     }
 
-    if (step.requireTutorialSort) {
-      // Menunggu player mengklik item tutorial (e.g. leftover-bread)
+    if (renderedStep.requireTutorialSort) {
       return;
     }
 
@@ -176,11 +230,11 @@ export default function DialogueBox({
   };
 
   const bgStyle = {
-    backgroundImage: `url(${resolveBgUrl(step.bg)})`,
-    ...(step.zoom
+    backgroundImage: `url(${resolveBgUrl(renderedStep.bg)})`,
+    ...(renderedStep.zoom
       ? {
-          transformOrigin: `${step.zoom.left}% ${step.zoom.top}%`,
-          transform: `scale(${step.zoom.scale})`,
+          transformOrigin: `${renderedStep.zoom.left}% ${renderedStep.zoom.top}%`,
+          transform: `scale(${renderedStep.zoom.scale})`,
         }
       : {
           transformOrigin: 'center center',
@@ -189,19 +243,25 @@ export default function DialogueBox({
   };
 
   const tutorialItemMeta =
-    step.showTutorialItem && tutorialSpawn
+    renderedStep.showTutorialItem && tutorialSpawn
       ? TRASH_BY_ID[tutorialSpawn.itemId]
       : null;
+
+  const showTutorialPrompt =
+    !isTransitioning &&
+    !roomIntroName &&
+    Boolean(renderedStep.requireTutorialSort) &&
+    Boolean(tutorialSpawn);
 
   return (
     <div className="scene-layer vn-stage" onClick={handleStageClick}>
       {/* Background layer (mendukung zoom ke arah objek tutorial) */}
       <div className="vn-bg-layer" style={bgStyle}>
-        {tutorialItemMeta && tutorialSpawn && (
+        {tutorialItemMeta && tutorialSpawn && !roomIntroName && (
           <button
             type="button"
             className={`trash-item-btn tutorial-highlight ${
-              step.requireTutorialSort ? 'pulse' : ''
+              renderedStep.requireTutorialSort ? 'pulse' : ''
             }`}
             style={{
               top: `${tutorialSpawn.top}%`,
@@ -210,12 +270,15 @@ export default function DialogueBox({
             }}
             onClick={(e) => {
               e.stopPropagation();
-              if (step.requireTutorialSort && onClickTutorialItem) {
+              if (renderedStep.requireTutorialSort && onClickTutorialItem) {
                 onClickTutorialItem(tutorialSpawn);
               }
             }}
             aria-label={tutorialItemMeta.name}
           >
+            {renderedStep.requireTutorialSort && (
+              <span className="tutorial-click-pointer">Klik di sini</span>
+            )}
             <img
               src={tutorialItemMeta.image}
               alt={tutorialItemMeta.name}
@@ -227,16 +290,27 @@ export default function DialogueBox({
         )}
       </div>
 
-      {/* Fade overlay */}
-      <div className={`vn-fade-overlay ${isFading ? 'active' : ''}`} />
+      {/* Fade overlay menuju blank_screen (300ms out -> 500ms hold -> 300ms in) */}
+      <div className={`vn-fade-overlay ${fadeOverlayActive ? 'active' : ''}`} />
 
-      {/* Top badge & Room Popup */}
-      {badgeText && <div className="scene-top-badge">{badgeText}</div>}
+      {/* BUG-05: Center Horizontal Room Pop-up Banner (tampil ~1 detik sebelum karakter & dialog) */}
+      {roomIntroName && (
+        <div className="room-center-banner" role="status">
+          <div className="room-center-strip">
+            <span>{roomIntroName}</span>
+          </div>
+        </div>
+      )}
 
-      {popupRoomName && (
-        <div className="room-popup-banner" role="status">
-          <span>Lokasi</span>
-          <strong>{popupRoomName}</strong>
+      {/* Top badge */}
+      {badgeText && !roomIntroName && (
+        <div className="scene-top-badge">{badgeText}</div>
+      )}
+
+      {/* BUG-02: Floating Tutorial Instruction di luar kotak dialog */}
+      {showTutorialPrompt && (
+        <div className="tutorial-floating-prompt" role="status">
+          Klik <strong>Sisa Roti</strong> di atas meja untuk memilih wadah pemilahan
         </div>
       )}
 
@@ -266,72 +340,78 @@ export default function DialogueBox({
         )}
       </div>
 
-      {/* Character 2D Portraits Layer */}
-      {step.chars && step.chars.length > 0 && (
-        <div className="vn-characters-layer">
-          {step.chars.map((charSpec, idx) => {
-            const src = getCharacterSprite(charSpec.id, charSpec.expression);
-            if (!src) return null;
-            return (
-              <img
-                key={`${charSpec.id}-${charSpec.position || idx}`}
-                src={src}
-                alt={charSpec.id}
-                draggable={false}
-                className={[
-                  'vn-char-sprite',
-                  `pos-${charSpec.position || 'center'}`,
-                  charSpec.active === false ? 'inactive' : 'active',
-                  charSpec.silhouette ? 'silhouette' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              />
-            );
-          })}
+      {/* Character 2D Portraits Layer (sembunyi selama room intro ~1 detik) */}
+      {!isSceneHiddenForIntro &&
+        renderedStep.chars &&
+        renderedStep.chars.length > 0 && (
+          <div className="vn-characters-layer">
+            {renderedStep.chars.map((charSpec, idx) => {
+              const src = getCharacterSprite(charSpec.id, charSpec.expression);
+              if (!src) return null;
+              return (
+                <img
+                  key={`${charSpec.id}-${charSpec.position || idx}`}
+                  src={src}
+                  alt={charSpec.id}
+                  draggable={false}
+                  className={[
+                    'vn-char-sprite',
+                    `pos-${charSpec.position || 'center'}`,
+                    charSpec.active === false ? 'inactive' : 'active',
+                    charSpec.silhouette ? 'silhouette' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                />
+              );
+            })}
+          </div>
+        )}
+
+      {/* High-contrast Project Sekai-inspired Bottom Dialogue Panel (sembunyi selama room intro ~1 detik) */}
+      {!isSceneHiddenForIntro && (
+        <div className="vn-bottom-panel">
+          <div className="vn-bottom-inner">
+            <div className="vn-speaker-row">
+              <span
+                className="vn-speaker-name"
+                style={{ '--speaker-accent': getSpeakerAccent(renderedStep.speaker) }}
+              >
+                {renderedStep.speaker}
+              </span>
+            </div>
+
+            <p
+              className={`vn-dialogue-text ${renderedStep.isSilentBeat ? 'silent' : ''}`}
+            >
+              {renderedStep.isSilentBeat
+                ? '... (Hening sejenak)'
+                : fullText.slice(0, displayedLen)}
+            </p>
+
+            <div className="vn-bottom-footer">
+              <span className="vn-advance-hint">
+                {renderedStep.requireTutorialSort
+                  ? 'Pilih sisa roti pada gambar untuk melanjutkan'
+                  : isTypingDone
+                    ? 'Klik di mana saja untuk lanjut ▾'
+                    : ''}
+              </span>
+
+              <button
+                type="button"
+                className={`vn-auto-btn ${autoPlay ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleAutoPlay();
+                }}
+              >
+                {autoPlay ? '⏸ AUTO ON' : '▶ AUTO'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
-
-      {/* High-contrast Project Sekai-inspired Bottom Dialogue Panel (Click-anywhere, AUTO, no Next button) */}
-      <div className="vn-bottom-panel">
-        <div className="vn-bottom-inner">
-          <div className="vn-speaker-row">
-            <span
-              className="vn-speaker-name"
-              style={{ '--speaker-accent': getSpeakerAccent(step.speaker) }}
-            >
-              {step.speaker}
-            </span>
-          </div>
-
-          <p className={`vn-dialogue-text ${step.isSilentBeat ? 'silent' : ''}`}>
-            {step.isSilentBeat
-              ? '... (Hening sejenak)'
-              : fullText.slice(0, displayedLen)}
-          </p>
-
-          <div className="vn-bottom-footer">
-            <span className="vn-advance-hint">
-              {step.requireTutorialSort
-                ? 'Klik sisa roti pada gambar untuk memilih wadah pemilahan'
-                : isTypingDone
-                  ? 'Klik di mana saja untuk lanjut ▾'
-                  : ''}
-            </span>
-
-            <button
-              type="button"
-              className={`vn-auto-btn ${autoPlay ? 'active' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleAutoPlay();
-              }}
-            >
-              {autoPlay ? '⏸ AUTO ON' : '▶ AUTO'}
-            </button>
-          </div>
-        </div>
-      </div>
 
       {/* Log Percakapan Modal */}
       {logOpen && (
