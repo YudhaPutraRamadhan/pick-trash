@@ -7,7 +7,7 @@ export default function MainMenu({ onContinue, onNewGame, onOpenLoad }) {
   return (
     <div
       className="scene-layer main-menu"
-      style={{ backgroundImage: `url(${SCENE_BACKGROUNDS.outer_house})` }}
+      style={{ backgroundImage: `url(${SCENE_BACKGROUNDS.main_menu})` }}
     >
       <div className="main-menu-scrim" />
       <div className="main-menu-card">
