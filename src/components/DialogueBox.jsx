@@ -58,7 +58,7 @@ export default function DialogueBox({
           setTimeout(() => {
             setRoomIntroName('');
             setIsTransitioning(false);
-          }, 1050)
+          }, 1250)
         );
       } else {
         setRoomIntroName('');
@@ -76,6 +76,7 @@ export default function DialogueBox({
 
     if (step.transition === 'fade') {
       setIsTransitioning(true);
+      setRoomIntroName('');
       setFadeOverlayActive(true); // Fade out 300ms
       // 300ms fade-out + 500ms blank_screen hold = 800ms
       timers.push(
@@ -83,12 +84,8 @@ export default function DialogueBox({
           setRenderedStep(step);
           setRenderedKey(stepKey);
           setDisplayedLen(0);
-          setFadeOverlayActive(false); // Fade in 300ms
-          timers.push(
-            setTimeout(() => {
-              scheduleRoomIntro(step);
-            }, 260)
-          );
+          scheduleRoomIntro(step);
+          setFadeOverlayActive(false); // Fade in 300ms (sudah dalam state roomIntro jika ada roomPopup)
         }, 800)
       );
     } else {

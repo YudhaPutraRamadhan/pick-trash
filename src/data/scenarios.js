@@ -77,6 +77,7 @@ export const DAY_SCENARIOS = {
     morningSteps: [
       {
         bg: 'blank_screen',
+        transition: 'fade',
         speaker: 'Player',
         text: 'Zzz... Zzz... Zzz...',
         chars: [],
