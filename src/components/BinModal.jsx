@@ -35,10 +35,7 @@ export default function BinModal({ item, onChooseBin, onCancel }) {
 
         <div className="bin-modal-preview">
           <img src={item.image} alt={item.name} />
-          <p>
-            Masukkan item ini ke salah satu dari 4 wadah berikut. Pilihanmu akan
-            langsung dicatat tanpa penilaian instan.
-          </p>
+          <p>Pilih salah satu wadah pemilahan untuk membuang item ini.</p>
         </div>
 
         <div className="bin-grid">
@@ -55,7 +52,6 @@ export default function BinModal({ item, onChooseBin, onCancel }) {
                 <span className="bin-dot" />
                 <div className="bin-text">
                   <strong>{cat.label}</strong>
-                  <span>{cat.shortDesc}</span>
                 </div>
               </button>
             );

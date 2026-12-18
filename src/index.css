@@ -905,14 +905,14 @@ button:disabled {
 
 .bin-option-btn {
   display: flex;
-  align-items: flex-start;
-  gap: 0.7em;
+  align-items: center;
+  gap: 0.75em;
   text-align: left;
   background: rgba(30, 41, 59, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.28);
   border-left: 5px solid var(--bin-accent);
   border-radius: 8px;
-  padding: 0.8em 0.9em;
+  padding: 1em 1.05em;
   color: #f8fafc;
   transition: background 0.15s ease, transform 0.1s ease;
 }
@@ -927,14 +927,14 @@ button:disabled {
   height: 12px;
   border-radius: 50%;
   background: var(--bin-accent);
-  margin-top: 0.25em;
+  margin-top: 0;
   flex-shrink: 0;
 }
 
 .bin-text strong {
   display: block;
-  font-size: 0.95em;
-  margin-bottom: 0.2em;
+  font-size: 1em;
+  margin-bottom: 0;
 }
 
 .bin-text span {

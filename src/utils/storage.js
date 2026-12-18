@@ -15,7 +15,7 @@ export function saveGameToSlot(slotId, gameState) {
         currentWeek: gameState.currentWeek,
         currentDay: gameState.currentDay,
         phase: gameState.phase,
-        totalMistakes: gameState.totalMistakes,
+        reportedMistakesCount: gameState.reportedMistakesCount || 0,
         maxMistakes: gameState.maxMistakes,
       },
       gameState,

@@ -68,7 +68,9 @@ export default function LoadSaveModal({
                   {slot.data ? (
                     <span className="save-meta">
                       Minggu {slot.data.meta.currentWeek} • Hari {slot.data.meta.currentDay} •
-                      Kesalahan {slot.data.meta.totalMistakes}/{slot.data.meta.maxMistakes} •{' '}
+                      Kesalahan Terlapor{' '}
+                      {slot.data.meta.reportedMistakesCount ?? 0}/
+                      {slot.data.meta.maxMistakes} •{' '}
                       {formatTimestamp(slot.data.savedAt)}
                     </span>
                   ) : (
