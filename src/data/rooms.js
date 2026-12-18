@@ -1,9 +1,15 @@
 export const SCENE_BACKGROUNDS = {
+  main_menu: './assets/bg/main-menu.jpg',
+  blank_screen: './assets/bg/blank-screen.png',
   perumahan: './assets/bg/perumahan.jpg',
   outer_house: './assets/bg/outer-house.jpg',
   report_positive: './assets/bg/daily-progress-completed.jpg',
   report_negative: './assets/bg/daily-progress-uncompleted.jpg',
   bad_ending: './assets/bg/bad-ending-scenario.jpg',
+  good_ending: './assets/bg/good-ending-scenario.jpg',
+  product_compost: './assets/bg/hands-with-soil.jpg',
+  product_poultry_feed: './assets/bg/hands-with-poultry-feed.jpg',
+  product_bottle_pot: './assets/bg/person-with-bottle-pot.jpg',
 };
 
 export const ROOMS = [

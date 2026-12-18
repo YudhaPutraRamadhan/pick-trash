@@ -5,6 +5,7 @@ import {
   PROLOGUE_SCENES,
   TOTAL_WEEK1_DAYS,
   WEEK2_GOALS,
+  WEEK2_INTRO_STEPS,
   generateDailySpawns,
 } from '../data/scenarios.js';
 
@@ -31,11 +32,12 @@ export function createNewGameState({ skipPrologue = false } = {}) {
       },
     ],
 
-    // State tambahan untuk alur VN, eksplorasi, rolling delay, Minggu 2, dan analytics
+    // State VN Cutscene Sequencer, rolling delay, Minggu 2, & Log Percakapan
     phase: skipPrologue ? 'morning_dialogue' : 'prologue',
-    prologueIndex: 0,
-    morningDialogs: DAY_SCENARIOS[1].morningDialogs,
-    morningDialogIndex: 0,
+    dialogueSteps: skipPrologue ? DAY_SCENARIOS[1].morningSteps : PROLOGUE_SCENES,
+    dialogueIndex: 0,
+    lastChosenBinLabel: '',
+    conversationLog: [],
     pendingReport: null,
     unreportedDaysQueue: [],
     reportedMistakesCount: 0,
@@ -46,8 +48,6 @@ export function createNewGameState({ skipPrologue = false } = {}) {
       organicMethod: null,
       plasticMethod: null,
       completedSteps: [],
-      introDone: false,
-      introIndex: 0,
     },
     analytics: {
       startedAt: now,
@@ -61,7 +61,7 @@ export function createNewGameState({ skipPrologue = false } = {}) {
  * Mencatat pemilahan 1 item sampah ke dalam dailyHistory[currentDay].
  * Safe Failure Space: tidak memberikan penolakan atau feedback benar/salah di sini.
  */
-export function recordItemSort(state, spawnId, chosenCategory) {
+export function recordItemSort(state, spawnId, chosenCategory, { advanceEveningIfDone = true } = {}) {
   const spawn = state.spawns.find((s) => s.spawnId === spawnId);
   if (!spawn) return state;
 
@@ -75,6 +75,7 @@ export function recordItemSort(state, spawnId, chosenCategory) {
   };
 
   const isCorrect = item.category === chosenCategory;
+  const chosenLabel = TRASH_CATEGORIES[chosenCategory]?.label || chosenCategory;
   const now = new Date().toISOString();
 
   const sortEntry = {
@@ -97,7 +98,7 @@ export function recordItemSort(state, spawnId, chosenCategory) {
           expectedCategory: item.category,
           expectedLabel: TRASH_CATEGORIES[item.category]?.label || item.category,
           chosenCategory,
-          chosenLabel: TRASH_CATEGORIES[chosenCategory]?.label || chosenCategory,
+          chosenLabel,
           impact: item.contaminationImpact,
         },
       ];
@@ -112,8 +113,29 @@ export function recordItemSort(state, spawnId, chosenCategory) {
 
   const remainingSpawns = state.spawns.filter((s) => s.spawnId !== spawnId);
 
+  let nextPhase = state.phase;
+  let nextDialogueSteps = state.dialogueSteps;
+  let nextDialogueIndex = state.dialogueIndex;
+
+  if (
+    advanceEveningIfDone &&
+    state.phase === 'exploring' &&
+    remainingSpawns.length === 0
+  ) {
+    const eveningSteps = DAY_SCENARIOS[state.currentDay]?.eveningSteps || [];
+    if (eveningSteps.length > 0) {
+      nextPhase = 'evening_dialogue';
+      nextDialogueSteps = eveningSteps;
+      nextDialogueIndex = 0;
+    }
+  }
+
   return {
     ...state,
+    phase: nextPhase,
+    dialogueSteps: nextDialogueSteps,
+    dialogueIndex: nextDialogueIndex,
+    lastChosenBinLabel: chosenLabel,
     totalMistakes: state.totalMistakes + (isCorrect ? 0 : 1),
     dailyHistory: {
       ...state.dailyHistory,
@@ -167,13 +189,12 @@ export function buildEvaluationReport(dailyHistory, targetDay) {
 }
 
 /**
- * Memajukan permainan ke hari berikutnya (atau masuk ke fase rekap akhir Minggu 1 -> Minggu 2).
+ * Memajukan permainan ke hari berikutnya (atau rekap akhir Minggu 1 -> Minggu 2).
  */
 export function advanceToNextDay(state) {
   const now = new Date().toISOString();
   const nextDay = state.currentDay + 1;
 
-  // Setelah Hari ke-7 selesai, cek sisa laporan Hari ke-6 dan Hari ke-7 sebelum masuk Minggu 2
   if (nextDay > TOTAL_WEEK1_DAYS) {
     const day6Report = buildEvaluationReport(state.dailyHistory, 6);
     const newReported = state.reportedMistakesCount + day6Report.mistakes.length;
@@ -184,8 +205,8 @@ export function advanceToNextDay(state) {
       pendingReport: day6Report,
       unreportedDaysQueue: [7],
       reportedMistakesCount: newReported,
-      morningDialogs: [],
-      morningDialogIndex: 0,
+      dialogueSteps: [],
+      dialogueIndex: 0,
       spawns: [],
       sessionLogs: [
         ...state.sessionLogs,
@@ -207,6 +228,7 @@ export function advanceToNextDay(state) {
       mistakes: [],
     },
   };
+  const morningSteps = nextScenario.morningSteps || [];
 
   // Rolling Delay 2 Hari: saat currentDay >= 3, baca dailyHistory[currentDay - 2]
   if (nextDay >= 3) {
@@ -224,8 +246,8 @@ export function advanceToNextDay(state) {
       pendingReport: report,
       unreportedDaysQueue: [],
       reportedMistakesCount: updatedReported,
-      morningDialogs: nextScenario.morningDialogs || [],
-      morningDialogIndex: 0,
+      dialogueSteps: morningSteps,
+      dialogueIndex: 0,
       sessionLogs: [
         ...state.sessionLogs,
         {
@@ -246,13 +268,10 @@ export function advanceToNextDay(state) {
     currentRoom: nextSpawns[0]?.roomId || 'living_room',
     dailyHistory: nextDailyHistory,
     spawns: nextSpawns,
-    phase:
-      nextScenario.morningDialogs?.length > 0
-        ? 'morning_dialogue'
-        : 'exploring',
+    phase: morningSteps.length > 0 ? 'morning_dialogue' : 'exploring',
     pendingReport: null,
-    morningDialogs: nextScenario.morningDialogs || [],
-    morningDialogIndex: 0,
+    dialogueSteps: morningSteps,
+    dialogueIndex: 0,
     sessionLogs: [
       ...state.sessionLogs,
       {
@@ -270,7 +289,6 @@ export function advanceToNextDay(state) {
 export function continueAfterReport(state) {
   const now = new Date().toISOString();
 
-  // Cek Lose Condition setelah laporan diumumkan (menjaga Safe Failure Space)
   if (state.reportedMistakesCount >= state.maxMistakes) {
     return {
       ...state,
@@ -292,7 +310,6 @@ export function continueAfterReport(state) {
     };
   }
 
-  // Jika masih ada antrean evaluasi akhir Minggu 1 (misal Hari ke-7 setelah Hari ke-6)
   if (state.unreportedDaysQueue && state.unreportedDaysQueue.length > 0) {
     const [nextEvalDay, ...restQueue] = state.unreportedDaysQueue;
     const report = buildEvaluationReport(state.dailyHistory, nextEvalDay);
@@ -307,13 +324,11 @@ export function continueAfterReport(state) {
     };
   }
 
-  // Jika sudah menyelesaikan seluruh evaluasi Minggu 1 (Hari 7 sudah lewat) -> masuk Minggu 2
   if (state.currentDay >= TOTAL_WEEK1_DAYS && state.spawns.length === 0) {
     return enterWeek2(state);
   }
 
-  // Jika ada dialog pagi lanjutan (misal Raka di Hari ke-3 atau Hari ke-7)
-  if (state.morningDialogs && state.morningDialogIndex < state.morningDialogs.length) {
+  if (state.dialogueSteps && state.dialogueIndex < state.dialogueSteps.length) {
     return {
       ...state,
       phase: 'morning_dialogue',
@@ -328,7 +343,7 @@ export function continueAfterReport(state) {
   };
 }
 
-export function enterWeek2(state) {
+export function enterWeek2(state, { skipIntro = false } = {}) {
   const now = new Date().toISOString();
   const organicAvailable = Math.max(
     WEEK2_GOALS.organicTarget,
@@ -343,7 +358,9 @@ export function enterWeek2(state) {
     ...state,
     currentWeek: 2,
     currentRoom: 'outer_house',
-    phase: 'week2_workshop',
+    phase: skipIntro ? 'week2_workshop' : 'week2_intro',
+    dialogueSteps: skipIntro ? [] : WEEK2_INTRO_STEPS,
+    dialogueIndex: 0,
     pendingReport: null,
     spawns: [],
     cleanRecyclables: {
@@ -356,8 +373,6 @@ export function enterWeek2(state) {
       organicMethod: null,
       plasticMethod: null,
       completedSteps: [],
-      introDone: false,
-      introIndex: 0,
     },
     sessionLogs: [
       ...state.sessionLogs,
