@@ -1,16 +1,32 @@
 import { useState } from 'react';
 import { SCENE_BACKGROUNDS } from '../data/rooms.js';
+import { WEEK2_GOALS } from '../data/scenarios.js';
 import { buildAnalyticsPayload, downloadJsonLog } from '../utils/storage.js';
 
 export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
   const [copied, setCopied] = useState(false);
   const isWin = gameState.phase === 'win_ending';
 
+  // GDD UCP 2: Win Condition menampilkan lingkungan rumah/sekitar yang terjaga
   const bgUrl = isWin
-    ? SCENE_BACKGROUNDS.report_positive
+    ? SCENE_BACKGROUNDS.perumahan
     : SCENE_BACKGROUNDS.bad_ending;
 
   const payload = buildAnalyticsPayload(gameState);
+
+  const organicMethodLabel =
+    gameState.week2?.organicMethod === 'pakan_unggas'
+      ? 'Pakan Unggas'
+      : 'Pupuk Kompos';
+  const plasticMethodLabel =
+    gameState.week2?.plasticMethod === 'kerajinan'
+      ? 'Kerajinan Botol'
+      : 'Pot Tanaman';
+
+  const organicCount =
+    gameState.week2?.organicProcessed || WEEK2_GOALS.organicTarget;
+  const plasticCount =
+    gameState.week2?.plasticProcessed || WEEK2_GOALS.plasticBottleTarget;
 
   const handleDownload = () => {
     downloadJsonLog(gameState);
@@ -23,7 +39,6 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Fallback jika clipboard API diblokir
       window.prompt('Salin JSON Log Hasil berikut:', jsonText);
     }
   };
@@ -47,9 +62,26 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
 
         <p className="ending-desc">
           {isWin
-            ? 'Selama dua minggu, kamu berhasil menjaga pemilahan dari rumah tanpa melampaui batas kontaminasi serta mengolah sampah bersih menjadi pupuk/pakan dan pot tanaman.'
-            : `Akumulasi kesalahan pemilahan mencapai ${gameState.totalMistakes} dari batas maksimal ${gameState.maxMistakes}. Kontaminasi di fasilitas sortir membuat pengolahan gagal dan memicu pencemaran lingkungan ke TPA.`}
+            ? 'Selama dua minggu, lingkungan rumah dan komplek tetap bersih tanpa melampaui batas kontaminasi. Sampah bersih berhasil diolah menjadi produk ramah lingkungan.'
+            : `Akumulasi kesalahan pemilahan mencapai ${gameState.totalMistakes} dari batas maksimal ${gameState.maxMistakes}. Kontaminasi di fasilitas sortir membuat pengolahan gagal dan memicu berita pencemaran B3/lingkungan.`}
         </p>
+
+        {isWin && (
+          <div className="ending-products">
+            <div className="product-chip green">
+              <span className="product-label">Produk Olahan Organik</span>
+              <strong>
+                {organicCount}x {organicMethodLabel}
+              </strong>
+            </div>
+            <div className="product-chip blue">
+              <span className="product-label">Produk Olahan Botol Plastik</span>
+              <strong>
+                {plasticCount}x {plasticMethodLabel}
+              </strong>
+            </div>
+          </div>
+        )}
 
         <div className="ending-stats">
           <div className="stat-box">

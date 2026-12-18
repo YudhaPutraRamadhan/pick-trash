@@ -13,7 +13,8 @@ export default function ReportScene({ report, currentDay, onContinue }) {
       style={{ backgroundImage: `url(${SCENE_BACKGROUNDS.outer_house})` }}
     >
       <div className="scene-top-badge">
-        Evaluasi Petugas Kebersihan • Pagi Hari {currentDay <= 7 ? `ke-${currentDay}` : 'Akhir Minggu 1'}
+        Laporan Petugas Kebersihan (Depan Rumah) • Pagi Hari{' '}
+        {currentDay <= 7 ? `ke-${currentDay}` : 'Akhir Minggu 1'}
       </div>
 
       <div className="report-overlay">
@@ -21,12 +22,21 @@ export default function ReportScene({ report, currentDay, onContinue }) {
           <div className="report-visual">
             <img
               src={statusImg}
-              alt={report.isClean ? 'Petugas bekerja lancar' : 'Petugas kewalahan sortir'}
+              alt={
+                report.isClean
+                  ? 'Cutscene petugas TPA bekerja lancar tanpa kendala'
+                  : 'Cutscene petugas TPA kesulitan menyortir ulang'
+              }
             />
+            <span className="report-visual-caption">
+              {report.isClean
+                ? 'Cutscene Petugas TPA: Bekerja Lancar'
+                : 'Cutscene Petugas TPA: Kewalahan Menyortir Ulang'}
+            </span>
             <span
               className={`report-status-pill ${report.isClean ? 'clean' : 'dirty'}`}
             >
-              {report.isClean ? 'Sortir Lancar' : 'Terkontaminasi'}
+              {report.isClean ? 'Laporan Positif' : 'Laporan Negatif'}
             </span>
           </div>
 

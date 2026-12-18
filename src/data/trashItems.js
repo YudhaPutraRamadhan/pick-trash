@@ -7,7 +7,7 @@ export const TRASH_CATEGORIES = {
   },
   'non-organik': {
     id: 'non-organik',
-    label: 'Non-organik / Daur Ulang',
+    label: 'Anorganik / Daur Ulang',
     shortDesc: 'Plastik, kertas, kardus, kaleng, dan kaca yang bersih',
     color: '#2563eb',
   },

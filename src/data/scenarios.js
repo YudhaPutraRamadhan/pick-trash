@@ -42,7 +42,7 @@ export const DAY_SCENARIOS = {
       {
         bg: 'living_room',
         speaker: 'Raka (Teman Sekontrakan)',
-        text: 'Simpelnya sih ada Organik buat sisa makanan atau daun, Non-organik buat plastik, kertas, kaleng, dan kaca yang masih bersih, Residu buat yang kotor/berminyak, sama B3 khusus baterai atau barang elektronik rusak.',
+        text: 'Simpelnya sih ada Organik buat sisa makanan atau daun, Anorganik buat plastik, kertas, kaleng, dan kaca yang masih bersih, Residu buat yang kotor/berminyak, sama B3 khusus baterai atau barang elektronik rusak.',
       },
       {
         bg: 'living_room',

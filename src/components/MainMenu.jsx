@@ -12,7 +12,7 @@ export default function MainMenu({ onContinue, onNewGame, onOpenLoad }) {
       <div className="main-menu-scrim" />
       <div className="main-menu-card">
         <span className="badge-pill">Serious Game Edukasi Lingkungan</span>
-        <h1 className="game-title">Pick-trash</h1>
+        <h1 className="game-title">Pick Trash</h1>
         <p className="game-subtitle">
           Pilah sampah rumah tangga dari ruang ke ruang, dan lihat dampak nyatanya
           terhadap petugas sortir serta lingkungan dua hari kemudian.

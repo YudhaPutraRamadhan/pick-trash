@@ -314,6 +314,20 @@ button:disabled {
   border-radius: 999px;
 }
 
+.room-key {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #94a3b8;
+  font-size: 0.74em;
+  padding: 0.05em 0.38em;
+  border-radius: 4px;
+}
+
+.room-tab.active .room-key {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
 /* Trash Items Layer (Percentage Positioning) */
 .room-items-layer {
   position: absolute;
@@ -394,6 +408,26 @@ button:disabled {
 .room-empty-hint {
   justify-content: center;
   text-align: center;
+}
+
+.keyboard-nav-hint {
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  padding: 0.42em 0.9em;
+  font-size: 0.8em;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.keyboard-nav-hint kbd,
+.room-empty-hint kbd {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 4px;
+  padding: 0.05em 0.38em;
+  font-size: 0.9em;
+  color: #f8fafc;
 }
 
 /* VN Dialogue Box */
@@ -656,6 +690,13 @@ button:disabled {
   font-weight: 700;
 }
 
+.report-visual-caption {
+  font-size: 0.78em;
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.35;
+}
+
 .report-status-pill.clean {
   background: rgba(22, 163, 74, 0.22);
   color: #86efac;
@@ -890,6 +931,41 @@ button:disabled {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.7em;
   margin-bottom: 1.2em;
+}
+
+.ending-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7em;
+  margin-bottom: 0.85em;
+}
+
+.product-chip {
+  border-radius: 8px;
+  padding: 0.65em 0.85em;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.product-chip.green {
+  background: rgba(22, 163, 74, 0.2);
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.product-chip.blue {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.product-label {
+  display: block;
+  font-size: 0.75em;
+  color: #cbd5e1;
+  margin-bottom: 0.15em;
+}
+
+.product-chip strong {
+  font-size: 0.96em;
+  color: #ffffff;
 }
 
 .stat-box {

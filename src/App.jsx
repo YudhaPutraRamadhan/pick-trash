@@ -214,6 +214,7 @@ export default function App() {
               currentDay={gameState.currentDay}
               currentRoomId={gameState.currentRoom}
               spawns={gameState.spawns}
+              disableKeyboard={Boolean(selectedSpawn) || Boolean(saveModalMode)}
               onChangeRoom={(roomId) =>
                 setGameState((prev) => ({ ...prev, currentRoom: roomId }))
               }

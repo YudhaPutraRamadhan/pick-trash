@@ -93,7 +93,7 @@ export default function Week2Workshop({
   const handleProcessPlastic = () => {
     if (plasticDone >= plasticTarget) return;
     const methodLabel =
-      plasticMethod === 'pot_tanaman' ? 'Pot Tanaman Gantung' : 'Wadah Tanam Vertikal';
+      plasticMethod === 'pot_tanaman' ? 'Pot Tanaman' : 'Kerajinan Botol';
     const nextCount = plasticDone + 1;
     onUpdateWeek2({
       plasticProcessed: nextCount,
@@ -194,10 +194,10 @@ export default function Week2Workshop({
               </button>
               <button
                 type="button"
-                className={`method-btn ${plasticMethod === 'vertikultur' ? 'active' : ''}`}
-                onClick={() => setPlasticMethod('vertikultur')}
+                className={`method-btn ${plasticMethod === 'kerajinan' ? 'active' : ''}`}
+                onClick={() => setPlasticMethod('kerajinan')}
               >
-                Wadah Vertikultur
+                Kerajinan Botol
               </button>
             </div>
 

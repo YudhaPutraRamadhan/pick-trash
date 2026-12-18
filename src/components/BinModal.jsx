@@ -1,8 +1,18 @@
+import { useEffect } from 'react';
 import { TRASH_CATEGORIES } from '../data/trashItems.js';
 
 const BIN_ORDER = ['organik', 'non-organik', 'residu', 'b3'];
 
 export default function BinModal({ item, onChooseBin, onCancel }) {
+  useEffect(() => {
+    if (!item) return undefined;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') onCancel();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [item, onCancel]);
+
   if (!item) return null;
 
   return (
