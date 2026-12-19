@@ -621,6 +621,15 @@ button:disabled {
   }
 }
 
+@keyframes fadeOpacityIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Inline Report Panel inside Daily Completed / Uncompleted Cutscene */
 .inline-report-overlay {
   position: absolute;
@@ -632,7 +641,7 @@ button:disabled {
   max-height: 55%;
   display: flex;
   flex-direction: column;
-  animation: fadeBannerIn 0.25s ease-out;
+  animation: fadeOpacityIn 0.25s ease-out;
 }
 
 .inline-report-card {
