@@ -606,6 +606,84 @@ button:disabled {
   filter: brightness(0) contrast(1.15) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
 }
 
+.vn-char-sprite.exit-slide-left {
+  animation: charSlideLeft 0.52s ease-in forwards;
+}
+
+@keyframes charSlideLeft {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-210%);
+  }
+}
+
+/* Inline Report Panel inside Daily Completed / Uncompleted Cutscene */
+.inline-report-overlay {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 19;
+  width: min(86%, 760px);
+  max-height: 55%;
+  display: flex;
+  flex-direction: column;
+  animation: fadeBannerIn 0.25s ease-out;
+}
+
+.inline-report-card {
+  background: rgba(15, 23, 42, 0.93);
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  border-radius: 12px;
+  padding: 1em 1.25em;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.inline-report-card.clean {
+  border-color: rgba(74, 222, 128, 0.55);
+}
+
+.inline-report-card.dirty {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.inline-report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  flex-wrap: wrap;
+  margin-bottom: 0.65em;
+}
+
+.inline-report-head h3 {
+  font-size: 1.05em;
+  color: #f8fafc;
+}
+
+.inline-report-clean-msg {
+  font-size: 0.9em;
+  color: #bbf7d0;
+  line-height: 1.45;
+}
+
+.inline-report-mistakes {
+  overflow-y: auto;
+  max-height: 36vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  padding-right: 0.3em;
+}
+
 /* High-contrast Project Sekai-inspired Bottom Dialogue Panel */
 .vn-bottom-panel {
   position: absolute;

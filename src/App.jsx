@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { TRASH_BY_ID } from './data/trashItems.js';
-import { DAY_SCENARIOS } from './data/scenarios.js';
+import { DAY_SCENARIOS, buildReportCutsceneSteps } from './data/scenarios.js';
 import {
   advanceToNextDay,
   buildEvaluationReport,
@@ -92,6 +92,13 @@ export default function App() {
             },
           ]
         : prev.conversationLog || [];
+
+      if (currentStep?.checkLoseAfterStep) {
+        return continueAfterReport({
+          ...prev,
+          conversationLog: updatedLog,
+        });
+      }
 
       const nextIdx = prev.dialogueIndex + 1;
       if (nextIdx < steps.length) {
@@ -211,10 +218,13 @@ export default function App() {
       const base = prev || createNewGameState({ skipPrologue: true });
       const targetDay = base.currentDay >= 3 ? base.currentDay - 2 : 1;
       const report = buildEvaluationReport(base.dailyHistory, targetDay);
+      const reportSteps = buildReportCutsceneSteps(report);
       return {
         ...base,
-        phase: 'morning_report',
+        phase: 'morning_dialogue',
         pendingReport: report,
+        dialogueSteps: reportSteps,
+        dialogueIndex: 0,
       };
     });
   };
@@ -271,10 +281,12 @@ export default function App() {
             stepKey={`${gameState.phase}-${gameState.currentDay}-${gameState.dialogueIndex}`}
             badgeText={badgeMap[gameState.phase]}
             lastChosenBinLabel={gameState.lastChosenBinLabel}
+            pendingReport={gameState.pendingReport}
             tutorialSpawn={tutorialSpawn}
             conversationLog={gameState.conversationLog || []}
             isModalBlocked={Boolean(selectedSpawn) || Boolean(saveModalMode)}
             autoPlay={autoPlay}
+            onPauseAutoPlay={() => setAutoPlay(false)}
             onToggleAutoPlay={() => setAutoPlay((a) => !a)}
             onAdvance={handleAdvanceDialogue}
             onClickTutorialItem={(spawn) => {

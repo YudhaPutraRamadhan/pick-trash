@@ -6,6 +6,7 @@ import {
   TOTAL_WEEK1_DAYS,
   WEEK2_GOALS,
   WEEK2_INTRO_STEPS,
+  buildReportCutsceneSteps,
   generateDailySpawns,
 } from '../data/scenarios.js';
 
@@ -210,14 +211,15 @@ export function advanceToNextDay(state) {
   if (nextDay > TOTAL_WEEK1_DAYS) {
     const day6Report = buildEvaluationReport(state.dailyHistory, 6);
     const newReported = state.reportedMistakesCount + day6Report.mistakes.length;
+    const day6Steps = buildReportCutsceneSteps(day6Report);
 
     return {
       ...state,
-      phase: 'morning_report',
+      phase: 'morning_dialogue',
       pendingReport: day6Report,
       unreportedDaysQueue: [7],
       reportedMistakesCount: newReported,
-      dialogueSteps: [],
+      dialogueSteps: day6Steps,
       dialogueIndex: 0,
       spawns: [],
       sessionLogs: [
@@ -247,6 +249,22 @@ export function advanceToNextDay(state) {
     const evalDay = nextDay - 2;
     const report = buildEvaluationReport(nextDailyHistory, evalDay);
     const updatedReported = state.reportedMistakesCount + report.mistakes.length;
+    const followUp =
+      nextDay === 7 && morningSteps.length > 0
+        ? [
+            {
+              ...morningSteps[0],
+              transition: 'fade',
+              roomPopup: 'living_room',
+            },
+            ...morningSteps.slice(1),
+          ]
+        : morningSteps;
+
+    const reportCutscene = buildReportCutsceneSteps(report, {
+      includeRakaDay3Reaction: nextDay === 3,
+      followUpSteps: followUp,
+    });
 
     return {
       ...state,
@@ -254,11 +272,11 @@ export function advanceToNextDay(state) {
       currentRoom: nextSpawns[0]?.roomId || 'living_room',
       dailyHistory: nextDailyHistory,
       spawns: nextSpawns,
-      phase: 'morning_report',
+      phase: 'morning_dialogue',
       pendingReport: report,
       unreportedDaysQueue: [],
       reportedMistakesCount: updatedReported,
-      dialogueSteps: morningSteps,
+      dialogueSteps: reportCutscene,
       dialogueIndex: 0,
       sessionLogs: [
         ...state.sessionLogs,
@@ -296,7 +314,7 @@ export function advanceToNextDay(state) {
 }
 
 /**
- * Dipanggil setelah pemain menutup layar Laporan Evaluasi Petugas.
+ * Dipanggil setelah pemain menyelesaikan cutscene Laporan Evaluasi Petugas (checkLoseAfterStep).
  */
 export function continueAfterReport(state) {
   const now = new Date().toISOString();
@@ -306,6 +324,8 @@ export function continueAfterReport(state) {
       ...state,
       phase: 'bad_ending',
       pendingReport: null,
+      dialogueSteps: [],
+      dialogueIndex: 0,
       analytics: {
         ...state.analytics,
         finishedAt: now,
@@ -326,13 +346,18 @@ export function continueAfterReport(state) {
     const [nextEvalDay, ...restQueue] = state.unreportedDaysQueue;
     const report = buildEvaluationReport(state.dailyHistory, nextEvalDay);
     const updatedReported = state.reportedMistakesCount + report.mistakes.length;
+    const nextReportSteps = buildReportCutsceneSteps(report, {
+      isSubsequentRecap: true,
+    });
 
     return {
       ...state,
-      phase: 'morning_report',
+      phase: 'morning_dialogue',
       pendingReport: report,
       unreportedDaysQueue: restQueue,
       reportedMistakesCount: updatedReported,
+      dialogueSteps: nextReportSteps,
+      dialogueIndex: 0,
     };
   }
 
@@ -340,17 +365,20 @@ export function continueAfterReport(state) {
     return enterWeek2(state);
   }
 
-  if (state.dialogueSteps && state.dialogueIndex < state.dialogueSteps.length) {
+  const nextIdx = (state.dialogueIndex || 0) + 1;
+  if (state.dialogueSteps && nextIdx < state.dialogueSteps.length) {
     return {
       ...state,
       phase: 'morning_dialogue',
-      pendingReport: null,
+      dialogueIndex: nextIdx,
     };
   }
 
   return {
     ...state,
     phase: 'exploring',
+    dialogueSteps: [],
+    dialogueIndex: 0,
     pendingReport: null,
   };
 }

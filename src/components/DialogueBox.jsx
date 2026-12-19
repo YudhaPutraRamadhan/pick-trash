@@ -23,10 +23,12 @@ export default function DialogueBox({
   stepKey,
   badgeText,
   lastChosenBinLabel = '',
+  pendingReport = null,
   tutorialSpawn = null,
   conversationLog = [],
   isModalBlocked = false,
   autoPlay,
+  onPauseAutoPlay,
   onToggleAutoPlay,
   onAdvance,
   onClickTutorialItem,
@@ -130,6 +132,13 @@ export default function DialogueBox({
 
     return () => clearInterval(interval);
   }, [renderedKey, fullText, isTransitioning, roomIntroName]);
+
+  // Auto-pause Auto Next saat panel rincian kesalahan muncul agar player sempat membaca
+  useEffect(() => {
+    if (!isTransitioning && !roomIntroName && renderedStep?.pauseAutoOnAppear && autoPlay) {
+      onPauseAutoPlay?.();
+    }
+  }, [renderedKey, isTransitioning, roomIntroName, renderedStep, autoPlay, onPauseAutoPlay]);
 
   // Auto Next timer (berhenti saat transisi, room intro, modal, atau tutorial sort)
   useEffect(() => {
@@ -356,6 +365,7 @@ export default function DialogueBox({
                     `pos-${charSpec.position || 'center'}`,
                     charSpec.active === false ? 'inactive' : 'active',
                     charSpec.silhouette ? 'silhouette' : '',
+                    charSpec.exiting === 'slide-left' ? 'exit-slide-left' : '',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -364,6 +374,55 @@ export default function DialogueBox({
             })}
           </div>
         )}
+
+      {/* Panel Laporan Evaluasi Inline (Daily Completed: 0 Kesalahan; Daily Uncompleted: daftar kesalahan & dampak) */}
+      {!isSceneHiddenForIntro && renderedStep.showReportPanel && pendingReport && (
+        <div
+          className="inline-report-overlay"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div
+            className={`inline-report-card ${
+              pendingReport.isClean ? 'clean' : 'dirty'
+            }`}
+          >
+            <div className="inline-report-head">
+              <h3>Laporan Tim Sortir • Hari ke-{pendingReport.targetDay}</h3>
+              <span
+                className={`report-status-pill ${
+                  pendingReport.isClean ? 'clean' : 'dirty'
+                }`}
+              >
+                {pendingReport.isClean
+                  ? '0 Kesalahan • Tidak Ada Kontaminasi'
+                  : `${pendingReport.mistakes.length} Kontaminasi Ditemukan`}
+              </span>
+            </div>
+
+            {pendingReport.isClean ? (
+              <p className="inline-report-clean-msg">
+                Semua item sampah hari tersebut terpilah sesuai kategori tanpa
+                kontaminasi.
+              </p>
+            ) : (
+              <div className="inline-report-mistakes">
+                {pendingReport.mistakes.map((m, idx) => (
+                  <div key={`${m.itemId}-${idx}`} className="mistake-card">
+                    <div className="mistake-card-head">
+                      <strong>{m.itemName}</strong>
+                      <span>
+                        Dibuang ke <em>{m.chosenLabel}</em> (seharusnya{' '}
+                        <strong>{m.expectedLabel}</strong>)
+                      </span>
+                    </div>
+                    <p>{m.impact}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* High-contrast Project Sekai-inspired Bottom Dialogue Panel (sembunyi selama room intro ~1 detik) */}
       {!isSceneHiddenForIntro && (
