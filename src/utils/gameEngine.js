@@ -211,7 +211,9 @@ export function advanceToNextDay(state) {
   if (nextDay > TOTAL_WEEK1_DAYS) {
     const day6Report = buildEvaluationReport(state.dailyHistory, 6);
     const newReported = state.reportedMistakesCount + day6Report.mistakes.length;
-    const day6Steps = buildReportCutsceneSteps(day6Report);
+    const day6Steps = buildReportCutsceneSteps(day6Report, {
+      mode: 'final_recap_first',
+    });
 
     return {
       ...state,
@@ -249,21 +251,11 @@ export function advanceToNextDay(state) {
     const evalDay = nextDay - 2;
     const report = buildEvaluationReport(nextDailyHistory, evalDay);
     const updatedReported = state.reportedMistakesCount + report.mistakes.length;
-    const followUp =
-      nextDay === 7 && morningSteps.length > 0
-        ? [
-            {
-              ...morningSteps[0],
-              transition: 'fade',
-              roomPopup: 'living_room',
-            },
-            ...morningSteps.slice(1),
-          ]
-        : morningSteps;
 
     const reportCutscene = buildReportCutsceneSteps(report, {
+      mode: nextDay === 3 ? 'day3' : 'short',
       includeRakaDay3Reaction: nextDay === 3,
-      followUpSteps: followUp,
+      followUpSteps: morningSteps,
     });
 
     return {
@@ -347,7 +339,7 @@ export function continueAfterReport(state) {
     const report = buildEvaluationReport(state.dailyHistory, nextEvalDay);
     const updatedReported = state.reportedMistakesCount + report.mistakes.length;
     const nextReportSteps = buildReportCutsceneSteps(report, {
-      isSubsequentRecap: true,
+      mode: 'final_recap_second',
     });
 
     return {

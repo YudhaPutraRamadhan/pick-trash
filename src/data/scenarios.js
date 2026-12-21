@@ -796,13 +796,29 @@ export const DAY_SCENARIOS = {
     title: 'Hari 4 — Rutinitas Tengah Minggu',
     allowedCategories: ['organik', 'non-organik', 'residu', 'b3'],
     itemCount: 5,
-    morningSteps: [],
+    morningSteps: [
+      {
+        bg: 'living_room',
+        transition: 'fade',
+        roomPopup: 'living_room',
+        speaker: 'Player',
+        text: 'Raka udah berangkat duluan lagi kayaknya ya... Pantes rumah terlihat sepi.',
+        chars: [{ id: 'player', expression: 'neutral', position: 'center', active: true }],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Yaudah lah, langsung keliling cek sampah lagi sebelum balik ngerjain project akhir.',
+        chars: [{ id: 'player', expression: 'thinking', position: 'center', active: true }],
+      },
+    ],
     eveningSteps: [
       {
         bg: 'living_room',
         transition: 'fade',
+        roomPopup: 'living_room',
         speaker: 'Player',
-        text: 'Semua sampah hari keempat sudah masuk wadah. Lumayan mulai terbiasa juga.',
+        text: 'Oke, hari ini beres. Lumayan udah mulai kebayang barang mana masuk wadah mana.',
         chars: [{ id: 'player', expression: 'neutral', position: 'center', active: true }],
       },
     ],
@@ -813,13 +829,29 @@ export const DAY_SCENARIOS = {
     title: 'Hari 5 — Menjaga Konsistensi',
     allowedCategories: ['organik', 'non-organik', 'residu', 'b3'],
     itemCount: 6,
-    morningSteps: [],
+    morningSteps: [
+      {
+        bg: 'living_room',
+        transition: 'fade',
+        roomPopup: 'living_room',
+        speaker: 'Player',
+        text: 'Gak kerasa udah 5 hari ya semenjak aku memulai memilah sampah. Rasanya makin banyak jenis barang yang muncul di rumah ini.',
+        chars: [{ id: 'player', expression: 'thinking', position: 'center', active: true }],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Gas beresin sekarang aja biar cepet kelar.',
+        chars: [{ id: 'player', expression: 'neutral', position: 'center', active: true }],
+      },
+    ],
     eveningSteps: [
       {
         bg: 'living_room',
         transition: 'fade',
+        roomPopup: 'living_room',
         speaker: 'Player',
-        text: 'Oke, hari kelima selesai. Dua hari lagi menuju akhir minggu pertama!',
+        text: 'Hahhh... Kelar juga hari ini. Semoga aku melakukannya dengan baik hari ini.',
         chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
       },
     ],
@@ -830,14 +862,36 @@ export const DAY_SCENARIOS = {
     title: 'Hari 6 — Akhir Pekan Padat',
     allowedCategories: ['organik', 'non-organik', 'residu', 'b3'],
     itemCount: 6,
-    morningSteps: [],
+    morningSteps: [
+      {
+        bg: 'living_room',
+        transition: 'fade',
+        roomPopup: 'living_room',
+        speaker: 'Player',
+        text: 'Akhir pekan gini biasanya sampah dari dapur sama ruang tamu lebih rame daripada hari biasa.',
+        chars: [{ id: 'player', expression: 'sigh', position: 'center', active: true }],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Teliti dikit lah hari ini, jangan sampai kecampur lagi.',
+        chars: [{ id: 'player', expression: 'neutral', position: 'center', active: true }],
+      },
+    ],
     eveningSteps: [
       {
         bg: 'living_room',
         transition: 'fade',
+        roomPopup: 'living_room',
         speaker: 'Player',
-        text: 'Akhir pekan lumayan banyak sampah juga ya. Untung udah beres semua.',
-        chars: [{ id: 'player', expression: 'sigh', position: 'center', active: true }],
+        text: 'Beres semua! Cukup melelahkan juga hari ini.',
+        chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Kalau sudah terbiasa gini ternyata cukup mudah ya untuk dilakukan. Sepertinya aku cukup percaya diri sekarang.',
+        chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
       },
     ],
   },
@@ -850,20 +904,153 @@ export const DAY_SCENARIOS = {
     morningSteps: [
       {
         bg: 'living_room',
+        transition: 'fade',
         roomPopup: 'living_room',
+        speaker: 'Player',
+        text: 'Lho? Tumben jam segini kamu masih santai di sini, gak ada kelas pagi?',
+        chars: [{ id: 'player', expression: 'surprise', position: 'center', active: true }],
+      },
+      {
+        bg: 'living_room',
         speaker: 'Raka',
-        text: 'Hari ketujuh nih! Kalau minggu ini aman dan nggak bikin masalah di tempat sortir, minggu depan kita olah bareng sampah organik sama botol plastik bersih yang udah kekumpul.',
+        text: 'Lihat hari lah, hari minggu lho sekarang.',
+        chars: [
+          { id: 'raka', expression: 'angry', position: 'left', active: true },
+          { id: 'player', expression: 'surprise', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Kau saking fokusnya ngerjain project akhir sampai lupa hari ya?',
+        chars: [
+          { id: 'raka', expression: 'smug-smile', position: 'left', active: true },
+          { id: 'player', expression: 'neutral', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Eh, aku tidak menyadarinya sama sekali... itu artinya aku sudah seminggu penuh menjalankan rutinitas pilah sampah ini.',
+        chars: [
+          { id: 'raka', expression: 'smug-smile', position: 'left', active: false },
+          { id: 'player', expression: 'thinking', position: 'right', active: true },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Kau benar-benar tidak menyadarinya ya.',
         chars: [
           { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+          { id: 'player', expression: 'thinking', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Ngomong-ngomong, sepertinya minggu depan aku akan turun tangan',
+        chars: [
+          { id: 'raka', expression: 'neutral', position: 'left', active: true },
+          { id: 'player', expression: 'neutral', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Hoo... tumben banget mau ikut bantu.',
+        chars: [
+          { id: 'raka', expression: 'neutral', position: 'left', active: false },
+          { id: 'player', expression: 'smile', position: 'right', active: true },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Yaudah kalau gak mau dibantu.',
+        chars: [
+          { id: 'raka', expression: 'angry', position: 'left', active: true },
           { id: 'player', expression: 'smile', position: 'right', active: false },
         ],
       },
       {
         bg: 'living_room',
         speaker: 'Player',
-        text: 'Oke, tinggal beresin hari ini dulu biar tuntas minggu pertamanya!',
+        text: 'Bercanda doang lho. Emang minggu depan mau ngapain?',
+        chars: [
+          { id: 'raka', expression: 'angry', position: 'left', active: false },
+          { id: 'player', expression: 'awkward', position: 'right', active: true },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Sampah organik bersih sama botol plastik yang udah kamu pilah rapi selama seminggu ini kan sayang kalau cuma dibuang. Minggu depan rencananya aku ingin mencoba mengolahnya menjadi sesuatu.',
+        chars: [
+          { id: 'raka', expression: 'serious', position: 'left', active: true },
+          { id: 'player', expression: 'neutral', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Sesuatu?',
+        chars: [
+          { id: 'raka', expression: 'serious', position: 'left', active: false },
+          { id: 'player', expression: 'neutral', position: 'right', active: true },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Iya. Seperti dijadikan pupuk, pakan hewan atau pot tanaman.',
+        chars: [
+          { id: 'raka', expression: 'neutral', position: 'left', active: true },
+          { id: 'player', expression: 'neutral', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Ah, sepertinya aku pernah melihatnya di berita atau di media sosial. Kedengeran menarik sih.',
+        chars: [
+          { id: 'raka', expression: 'neutral', position: 'left', active: false },
+          { id: 'player', expression: 'thinking', position: 'right', active: true },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Ya begitulah. Kau ikut?',
+        chars: [
+          { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+          { id: 'player', expression: 'thinking', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Hmm... Lihat nanti aja deh. Aku juga masih harus ke kampus untuk melakukan beberapa bimbingan terkait project akhir ku',
         chars: [
           { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
+          { id: 'player', expression: 'thinking', position: 'right', active: true },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Raka',
+        text: 'Iya iya. Paling hari ini aku akan mencari tahu caranya terlebih dahulu.',
+        chars: [
+          { id: 'raka', expression: 'neutral', position: 'left', active: true },
+          { id: 'player', expression: 'thinking', position: 'right', active: false },
+        ],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Baiklah kalau begitu. Aku juga akan memilah sampah terlebih dahulu untuk hari ini.',
+        chars: [
+          { id: 'raka', expression: 'neutral', position: 'left', active: false },
           { id: 'player', expression: 'smile', position: 'right', active: true },
         ],
       },
@@ -872,8 +1059,15 @@ export const DAY_SCENARIOS = {
       {
         bg: 'living_room',
         transition: 'fade',
+        roomPopup: 'living_room',
         speaker: 'Player',
-        text: 'Minggu pertama akhirnya kelar! Tinggal nunggu evaluasi terakhir dari petugas kebersihan.',
+        text: 'Hahhh... Akhirnya hari ini selesai juga...',
+        chars: [{ id: 'player', expression: 'sigh', position: 'center', active: true }],
+      },
+      {
+        bg: 'living_room',
+        speaker: 'Player',
+        text: 'Semoga gak ada masalah untuk sampahnya hari ini. Tinggal persiapkan diri buat pengolahan sampah nya aja.',
         chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
       },
     ],
@@ -882,15 +1076,16 @@ export const DAY_SCENARIOS = {
 
 /**
  * Membangun rangkaian langkah cutscene Laporan Evaluasi Petugas (Daily Completed / Uncompleted)
- * secara reusable untuk Hari 3–7 serta evaluasi akhir Minggu 1.
+ * secara reusable untuk Hari 3, Hari 4–7 (template pendek), dan evaluasi akhir Minggu 1 (Hari 6–7).
+ * mode: 'day3' | 'short' | 'final_recap_first' | 'final_recap_second'
  */
 export function buildReportCutsceneSteps(
   report,
-  { includeRakaDay3Reaction = false, isSubsequentRecap = false, followUpSteps = [] } = {}
+  { mode = 'day3', includeRakaDay3Reaction = false, followUpSteps = [] } = {}
 ) {
   const steps = [];
 
-  if (!isSubsequentRecap) {
+  if (mode === 'day3') {
     steps.push(
       {
         bg: 'living_room',
@@ -919,92 +1114,198 @@ export function buildReportCutsceneSteps(
         ],
       }
     );
+  } else if (mode === 'short') {
+    steps.push({
+      bg: 'outer_house',
+      transition: 'fade',
+      roomPopup: 'outer_house',
+      speaker: 'Petugas Kebersihan',
+      text: 'Pagi, Mas! Sekalian angkut sampah kemarin, ini hasil pengecekan sampah lusa kemarin dari tim sortir.',
+      chars: [
+        { id: 'petugas', expression: 'greeting', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    });
+  } else if (mode === 'final_recap_first') {
+    steps.push(
+      {
+        bg: 'blank_screen',
+        transition: 'fade',
+        speaker: 'Narasi',
+        text: 'Dua hari berselang setelah minggu pertama berakhir, hasil pengecekan dari dua hari terakhir pun akhirnya keluar.',
+        chars: [],
+      },
+      {
+        bg: 'outer_house',
+        transition: 'fade',
+        roomPopup: 'outer_house',
+        speaker: 'Petugas Kebersihan',
+        text: 'Pagi, Mas! Ini hasil pengecekan terakhir dari sisa Minggu ke-1—pertama untuk sampah lusa kemarin.',
+        chars: [
+          { id: 'petugas', expression: 'greeting', position: 'left', active: true },
+          { id: 'player', expression: 'neutral', position: 'right', active: false },
+        ],
+      }
+    );
+  } else if (mode === 'final_recap_second') {
+    steps.push({
+      bg: 'outer_house',
+      speaker: 'Petugas Kebersihan',
+      text: 'Dan yang kedua, ini hasil pengecekan untuk sampah hari berikutnya ya, Mas.',
+      chars: [
+        { id: 'petugas', expression: 'greeting', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    });
   }
 
-  if (report.isClean) {
-    steps.push(
-      {
-        bg: 'report_positive',
-        transition: 'fade',
-        speaker: 'Petugas Kebersihan',
-        text: 'Bagus sekali, Mas! Sampah dari rumah ini terpilah bersih semua tanpa tercampur. Tim kami jadi bisa langsung memprosesnya tanpa harus bongkar ulang.',
-        chars: [],
-      },
-      {
-        bg: 'report_positive',
-        speaker: 'Player',
-        text: 'Seriusan, pak? Syukurlah... kirain bakal ada yang kelewat sama saya.',
-        chars: [],
-      },
-      {
-        bg: 'report_positive',
-        showReportPanel: true,
-        speaker: 'Petugas Kebersihan',
-        text: 'Serius, Mas. Pertahankan terus ya, kalau semua rumah rapi begini pekerjaan kami di lapangan jauh lebih ringan. Kalau begitu saya lanjut keliling dulu!',
-        chars: [],
-      },
-      {
-        bg: 'report_positive',
-        showReportPanel: true,
-        speaker: 'Player',
-        text: 'Baik pak, makasih banyak!',
-        chars: [],
-      },
-      {
-        bg: 'outer_house',
-        transition: 'fade',
-        speaker: 'Player',
-        text: 'Hehe... lumayan juga ya hasilnya. Ternyata kalau diperhatiin bener-bener gak sesulit yang kubayangin.',
-        chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
-        checkLoseAfterStep: true,
-      }
-    );
+  if (mode === 'day3') {
+    if (report.isClean) {
+      steps.push(
+        {
+          bg: 'report_positive',
+          transition: 'fade',
+          speaker: 'Petugas Kebersihan',
+          text: 'Bagus sekali, Mas! Sampah dari rumah ini terpilah bersih semua tanpa tercampur. Tim kami jadi bisa langsung memprosesnya tanpa harus bongkar ulang.',
+          chars: [],
+        },
+        {
+          bg: 'report_positive',
+          speaker: 'Player',
+          text: 'Seriusan, pak? Syukurlah... kirain bakal ada yang kelewat sama saya.',
+          chars: [],
+        },
+        {
+          bg: 'report_positive',
+          showReportPanel: true,
+          speaker: 'Petugas Kebersihan',
+          text: 'Serius, Mas. Pertahankan terus ya, kalau semua rumah rapi begini pekerjaan kami di lapangan jauh lebih ringan. Kalau begitu saya lanjut keliling dulu!',
+          chars: [],
+        },
+        {
+          bg: 'report_positive',
+          showReportPanel: true,
+          speaker: 'Player',
+          text: 'Baik pak, makasih banyak!',
+          chars: [],
+        },
+        {
+          bg: 'outer_house',
+          transition: 'fade',
+          speaker: 'Player',
+          text: 'Hehe... lumayan juga ya hasilnya. Ternyata kalau diperhatiin bener-bener gak sesulit yang kubayangin.',
+          chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
+          checkLoseAfterStep: true,
+        }
+      );
+    } else {
+      steps.push(
+        {
+          bg: 'report_negative',
+          transition: 'fade',
+          speaker: 'Petugas Kebersihan',
+          text: 'Sayangnya ada catatan dari tim sortir, Mas. Di kantong sampah kemarin lusa masih ada sampah yang salah wadah, jadinya tim kami kewalahan harus menyortir ulang semuanya.',
+          chars: [],
+        },
+        {
+          bg: 'report_negative',
+          speaker: 'Player',
+          text: 'Hah? Iya kah pak? Padahal kemarin perasaan udah kupilih yang paling masuk akal...',
+          chars: [],
+        },
+        {
+          bg: 'report_negative',
+          showReportPanel: true,
+          pauseAutoOnAppear: true,
+          speaker: 'Petugas Kebersihan',
+          text: 'Ini rinciannya, Mas. Soalnya kalau salah satu saja tercampur, sampah bersih di sebelahnya bisa ikut tercemar dan gagal diolah. Tolong lebih teliti lagi hari ini ya, karena batas toleransi pencemaran dari Pak RT juga ketat.',
+          chars: [],
+        },
+        {
+          bg: 'report_negative',
+          showReportPanel: true,
+          speaker: 'Player',
+          text: 'A-Ah, iya pak... maaf banget udah bikin repot tim bapak. Nanti saya perhatiin lebih teliti lagi.',
+          chars: [],
+        },
+        {
+          bg: 'report_negative',
+          showReportPanel: true,
+          speaker: 'Petugas Kebersihan',
+          text: 'Iya, Mas. Kami harap besok hasilnya bisa lebih baik ya. Saya permisi keliling dulu.',
+          chars: [],
+        },
+        {
+          bg: 'outer_house',
+          transition: 'fade',
+          speaker: 'Player',
+          text: 'Sial... gara-gara salah buang satu-dua barang doang ternyata efeknya bikin petugas repot sampai segitunya ya...',
+          chars: [{ id: 'player', expression: 'thinking', position: 'center', active: true }],
+          checkLoseAfterStep: true,
+        }
+      );
+    }
   } else {
-    steps.push(
-      {
-        bg: 'report_negative',
-        transition: 'fade',
-        speaker: 'Petugas Kebersihan',
-        text: 'Sayangnya ada catatan dari tim sortir, Mas. Di kantong sampah kemarin lusa masih ada sampah yang salah wadah, jadinya tim kami kewalahan harus menyortir ulang semuanya.',
-        chars: [],
-      },
-      {
-        bg: 'report_negative',
-        speaker: 'Player',
-        text: 'Hah? Iya kah pak? Padahal kemarin perasaan udah kupilih yang paling masuk akal...',
-        chars: [],
-      },
-      {
-        bg: 'report_negative',
-        showReportPanel: true,
-        pauseAutoOnAppear: true,
-        speaker: 'Petugas Kebersihan',
-        text: 'Ini rinciannya, Mas. Soalnya kalau salah satu saja tercampur, sampah bersih di sebelahnya bisa ikut tercemar dan gagal diolah. Tolong lebih teliti lagi hari ini ya, karena batas toleransi pencemaran dari Pak RT juga ketat.',
-        chars: [],
-      },
-      {
-        bg: 'report_negative',
-        showReportPanel: true,
-        speaker: 'Player',
-        text: 'A-Ah, iya pak... maaf banget udah bikin repot tim bapak. Nanti saya perhatiin lebih teliti lagi.',
-        chars: [],
-      },
-      {
-        bg: 'report_negative',
-        showReportPanel: true,
-        speaker: 'Petugas Kebersihan',
-        text: 'Iya, Mas. Kami harap besok hasilnya bisa lebih baik ya. Saya permisi keliling dulu.',
-        chars: [],
-      },
-      {
-        bg: 'outer_house',
-        transition: 'fade',
-        speaker: 'Player',
-        text: 'Sial... gara-gara salah buang satu-dua barang doang ternyata efeknya bikin petugas repot sampai segitunya ya...',
-        chars: [{ id: 'player', expression: 'thinking', position: 'center', active: true }],
-        checkLoseAfterStep: true,
-      }
-    );
+    // Versi pendek untuk Hari 4–7 & Evaluasi Akhir Minggu 1 (Hari 6–7)
+    if (report.isClean) {
+      steps.push(
+        {
+          bg: 'report_positive',
+          transition: 'fade',
+          speaker: 'Petugas Kebersihan',
+          text: 'Mantap, Mas! Sampah lusa kemarin tidak ada masalah sama sekali dari tim pengolahan kami.',
+          chars: [],
+        },
+        {
+          bg: 'report_positive',
+          showReportPanel: true,
+          speaker: 'Player',
+          text: 'Syukurlah, pak. Makasih infonya!',
+          chars: [],
+        },
+        {
+          bg: 'outer_house',
+          transition: 'fade',
+          speaker: 'Player',
+          text: 'Sip, sebuah kabar yang bagus lagi. Tinggal jaga terus biar konsisten.',
+          chars: [{ id: 'player', expression: 'smile', position: 'center', active: true }],
+          checkLoseAfterStep: true,
+        }
+      );
+    } else {
+      steps.push(
+        {
+          bg: 'report_negative',
+          transition: 'fade',
+          speaker: 'Petugas Kebersihan',
+          text: 'Ada kendala lagi nih dari tim pengolahan kami, Mas. Sampah lusa kemarin masih ketemu yang salah wadah, jadi tim kami harus bongkar ulang.',
+          chars: [],
+        },
+        {
+          bg: 'report_negative',
+          showReportPanel: true,
+          pauseAutoOnAppear: true,
+          speaker: 'Petugas Kebersihan',
+          text: 'Ini catatannya ya, Mas. Tolong dicek lagi sebelum masuk tong biar nggak makin numpuk kesalahannya.',
+          chars: [],
+        },
+        {
+          bg: 'report_negative',
+          showReportPanel: true,
+          speaker: 'Player',
+          text: 'A-Ah, maaf pak... saya perhatiin lebih teliti lagi hari ini.',
+          chars: [],
+        },
+        {
+          bg: 'outer_house',
+          transition: 'fade',
+          speaker: 'Player',
+          text: 'Duh... kelewat lagi. Harus lebih fokus deh habis ini.',
+          chars: [{ id: 'player', expression: 'sigh', position: 'center', active: true }],
+          checkLoseAfterStep: true,
+        }
+      );
+    }
   }
 
   if (includeRakaDay3Reaction) {

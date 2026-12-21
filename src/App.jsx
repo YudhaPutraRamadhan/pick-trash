@@ -218,7 +218,9 @@ export default function App() {
       const base = prev || createNewGameState({ skipPrologue: true });
       const targetDay = base.currentDay >= 3 ? base.currentDay - 2 : 1;
       const report = buildEvaluationReport(base.dailyHistory, targetDay);
-      const reportSteps = buildReportCutsceneSteps(report);
+      const reportSteps = buildReportCutsceneSteps(report, {
+        mode: base.currentDay <= 3 ? 'day3' : 'short',
+      });
       return {
         ...base,
         phase: 'morning_dialogue',
@@ -261,9 +263,15 @@ export default function App() {
       gameState.phase === 'week2_intro'
     ) {
       const step = gameState.dialogueSteps?.[gameState.dialogueIndex];
+      const isFinalRecap =
+        gameState.currentDay === 7 &&
+        gameState.spawns.length === 0 &&
+        Boolean(gameState.pendingReport);
       const badgeMap = {
         prologue: 'Prolog • Perumahan Harmoni',
-        morning_dialogue: `Minggu ${gameState.currentWeek} • Pagi Hari ke-${gameState.currentDay}`,
+        morning_dialogue: isFinalRecap
+          ? 'Minggu 1 • Evaluasi Akhir Minggu 1'
+          : `Minggu ${gameState.currentWeek} • Pagi Hari ke-${gameState.currentDay}`,
         evening_dialogue: `Minggu ${gameState.currentWeek} • Selesai Hari ke-${gameState.currentDay}`,
         week2_intro: 'Minggu ke-2 • Fase Pengolahan Sampah Bersih',
       };
