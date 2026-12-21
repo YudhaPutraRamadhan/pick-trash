@@ -3,6 +3,7 @@ export const CHARACTERS = {
     id: 'player',
     displayName: 'Player (Aku)',
     expressions: {
+      awkward: './assets/characters/player/player-awkward.png',
       neutral: './assets/characters/player/player-neutral.png',
       sigh: './assets/characters/player/player-sigh.png',
       smile: './assets/characters/player/player-smile.png',
