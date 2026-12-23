@@ -14,6 +14,7 @@ function getSpeakerAccent(speaker) {
   if (speaker === 'Player') return '#3b82f6';
   if (speaker === 'Raka') return '#f59e0b';
   if (speaker === 'Petugas Kebersihan') return '#10b981';
+  if (speaker === 'Berita Lokal') return '#ef4444';
   if (speaker === '???') return '#94a3b8';
   return '#64748b';
 }

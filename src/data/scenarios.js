@@ -5,8 +5,8 @@ export const MAX_MISTAKES = 3;
 export const TOTAL_WEEK1_DAYS = 7;
 
 export const WEEK2_GOALS = {
-  organicTarget: 3,
-  plasticBottleTarget: 2,
+  organicTarget: 1,
+  plasticBottleTarget: 1,
 };
 
 export const PROLOGUE_SCENES = [
@@ -40,31 +40,626 @@ export const PROLOGUE_SCENES = [
 export const WEEK2_INTRO_STEPS = [
   {
     bg: 'living_room',
+    transition: 'fade',
     roomPopup: 'living_room',
+    speaker: 'Player',
+    text: 'Hahhh... Akhirnya bimbingan hari ini selesai juga. Lumayan bisa napas sebentar sebelum revisi lagi.',
+    chars: [{ id: 'player', expression: 'sigh', position: 'center', active: true }],
+  },
+  {
+    bg: 'living_room',
+    speaker: 'Player',
+    text: 'Eh? Raka belum pulang ya? Tapi kok dari depan rumah kedengeran suara berisik...',
+    chars: [{ id: 'player', expression: 'thinking', position: 'center', active: true }],
+  },
+  {
+    bg: 'outer_house',
+    transition: 'fade',
+    roomPopup: 'outer_house',
     speaker: 'Raka',
-    text: 'Mantap! Minggu pertama udah kita lewatin tanpa bikin pencemaran parah di tempat sortir. Petugas bahkan ngirim balik bahan bersih yang siap kita olah sendiri.',
+    text: 'Nah, berarti wadah yang ini taruh sebelah sini... terus botolnya—',
+    chars: [{ id: 'raka', expression: 'serious', position: 'center', active: true }],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Lho? Kamu beneran ngerjain yang kemarin kamu omongin?',
+    chars: [
+      { id: 'raka', expression: 'serious', position: 'left', active: false },
+      { id: 'player', expression: 'surprise', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Hm? kau kira aku cuma wacana doang? Pas minggu kemarin kan aku udah nyari caranya.',
+    chars: [
+      { id: 'raka', expression: 'neutral', position: 'left', active: true },
+      { id: 'player', expression: 'surprise', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Heh, rajin amat tumben... Kirain bakal kelupaan kayak biasanya.',
+    chars: [
+      { id: 'raka', expression: 'neutral', position: 'left', active: false },
+      { id: 'player', expression: 'smile', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Rewel banget. Mumpung sampah organik sama botol plastik bersih yang kemarin kamu pilah gak kecampur kotoran, sekalian aja ku manfaatin di sini.',
+    chars: [
+      { id: 'raka', expression: 'serious', position: 'left', active: true },
+      { id: 'player', expression: 'smile', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Yah sebenarnya ide yang bagus juga sih.',
+    chars: [
+      { id: 'raka', expression: 'serious', position: 'left', active: false },
+      { id: 'player', expression: 'smile', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Kau bilang katanya mau ikut kan kemarin? Mending cepat kesini.',
+    chars: [
+      { id: 'raka', expression: 'neutral', position: 'left', active: true },
+      { id: 'player', expression: 'smile', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Oh iya, kebetulan bimbinganku barusan kelar sih. Emang mau mulai dari yang mana dulu?',
+    chars: [
+      { id: 'raka', expression: 'neutral', position: 'left', active: false },
+      { id: 'player', expression: 'neutral', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Apapun yang bisa kita lakukan, tentu saja.',
+    chars: [
+      { id: 'raka', expression: 'neutral', position: 'left', active: true },
+      { id: 'player', expression: 'neutral', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Oke lah, aku ikut bantu.',
+    chars: [
+      { id: 'raka', expression: 'neutral', position: 'left', active: false },
+      { id: 'player', expression: 'smile', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Iya, iya, menurutmu mending kita bikin apa nih ?',
     chars: [
       { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
       { id: 'player', expression: 'smile', position: 'right', active: false },
     ],
   },
+];
+
+export const WEEK2_ROUTE_STEPS = {
+  pupuk_kompos: [
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Oke, kita olah sampah organiknya jadi pupuk kompos ya. Pertama, kita pisahin dulu sisa sayur sama kulit buah dari wadah organik—tulang ayam sama sisa yang berminyak sisihin aja, jangan dimasukin.',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Lho, kenapa? Bukannya tulang sama sisa lauk itu juga organik?',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: false },
+        { id: 'player', expression: 'thinking', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Emang organik, tapi kalau di wadah kompos rumahan susah banget terurainya. Nanti malah bau busuk menyengat terus ngundang tikus sama belatung. Nih, bantu aku cacah dulu sayurnya kecil-kecil sekitar dua-tiga senti.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: true },
+        { id: 'player', expression: 'thinking', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Oke, segini cukup kecil gak?',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'neutral', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Yah segitu udah cukup sih.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Terus buat apa kamu nyiapin daun kering sama tanah segala di ember sebelah?',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'neutral', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Nah, sisa sayur itu kan basah—kalau ditumpuk doang pasti becek dan bau. Makanya habis dicacah kita campur seimbang sama daun kering dan tanah sebagai penyerap airnya. Sini, tuangin pelan-pelan.',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Oke... Terus habis ini wadahnya ditutup rapat banget ya biar cepet jadi?',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
+        { id: 'player', expression: 'thinking', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Justru jangan kedap udara. Pengurainya butuh oksigen, jadi wadahnya tetap harus ada lubang sirkulasi udara, dijaga lembap tapi gak becek, sama diaduk tiap tiga sampai lima hari sekali. Sekitar tiga sampai empat minggu baru matang jadi pupuk.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: true },
+        { id: 'player', expression: 'thinking', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Owalah... pantesan harus dicacah sama dicampur daun kering segala. Kukira tinggal ditimbun terus didiemin doang.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'smile', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'product_compost',
+      transition: 'fade',
+      speaker: 'Player',
+      text: 'Wah, beneran berubah jadi gelap gembur kayak tanah subur gini ya. Baunya juga gak bau sampah, malah kayak tanah habis hujan.',
+      chars: [],
+    },
+    {
+      bg: 'product_compost',
+      speaker: 'Raka',
+      text: 'Tuh kan, kalau takaran bahan basah sama keringnya pas dan rutin diaduk, hasilnya bakal bagus kayak gini. Kalau udah jadi seperti ini mah udah siap dipakai buat nyuburin tanaman.',
+      chars: [],
+    },
+    {
+      bg: 'outer_house',
+      transition: 'fade',
+      speaker: 'Player',
+      text: 'Gak nyangka sisa kulit buah sama sayur dari dapur bisa berubah jadi pupuk sebagus ini.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'smile', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Lumayan kan? Gak perlu beli pupuk lagi kalau mau nanam sesuatu di depan rumah.',
+      chars: [
+        { id: 'raka', expression: 'smug-smile', position: 'left', active: true },
+        { id: 'player', expression: 'smile', position: 'right', active: false },
+      ],
+    },
+  ],
+
+  pakan_unggas: [
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Oke, kita olah sisa organik yang masih segar buat pakan ayam tetangga sebelah ya. Pertama, cek bener-bener jangan sampai ada plastik, karet, tulang tajam, atau makanan yang udah basi dan berjamur.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Tunggu, bukannya kalau buat pakan ayam tinggal langsung kita kasihin aja sisa sayur sama nasinya? Sama emang kenapa kalau udah agak basi, bukannya ayam makannya apa aja?',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'thinking', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Ngawur, sembarangan aja. Sisa nasi yang udah basi atau berjamur itu bisa ngeluarin racun jamur yang bikin unggas sakit pencernaan, bahkan bisa mati kalau parah. Sini bantu aku cacah dulu yang masih segar biar ukurannya pas.',
+      chars: [
+        { id: 'raka', expression: 'angry', position: 'left', active: true },
+        { id: 'player', expression: 'thinking', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Owalah, baru tau aku... Oke, udah kucacah nih.',
+      chars: [
+        { id: 'raka', expression: 'angry', position: 'left', active: false },
+        { id: 'player', expression: 'awkward', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Sini berikan padaku.',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: true },
+        { id: 'player', expression: 'awkward', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Itu serbuk cokelat di karung sebelahmu itu apaan?',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: false },
+        { id: 'player', expression: 'surprise', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Ini dedak atau bekatul. Kita campur rata dulu cacahan sayur sama nasi tadi bareng dedak ini, baru kita masukin ke ember yang bisa ditutup rapat.',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+        { id: 'player', expression: 'surprise', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Lho, tunggu—kok yang ini wadahnya malah ditutup rapat kedap udara? Gak bakal malah busuk kalau gak kena udara?',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
+        { id: 'player', expression: 'surprise', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Justru di situ cara kerjanya! Fermentasi pakan ini memang butuh kondisi tanpa udara sekitar lima harian biar awet dan nutrisinya tetap terjaga. Nah, udah rapat—tinggal kita cek nanti pas udah jadi.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: true },
+        { id: 'player', expression: 'surprise', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'product_poultry_feed',
+      transition: 'fade',
+      speaker: 'Player',
+      text: 'Wih, beneran gak bau busuk lho. Malah baunya agak wangi kayak tape gitu.',
+      chars: [],
+    },
+    {
+      bg: 'product_poultry_feed',
+      speaker: 'Raka',
+      text: 'Nah, itu tandanya fermentasinya berhasil dan aman dikasih ke ayam. Ingat ya, kalau suatu saat baunya malah busuk atau tengik, wajib langsung dibuang dan jangan dikasih ke ternak.',
+      chars: [],
+    },
+    {
+      bg: 'outer_house',
+      transition: 'fade',
+      speaker: 'Player',
+      text: 'Baru tahu aku kalau sisa dapur bisa diolah sampai wangi dan awet kayak gitu. Tetangga sebelah pasti seneng banget dapet tambahan pakan.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'smile', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Jelas lah, daripada terbuang percuma kan mending dimanfaatkan kayak gini.',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+        { id: 'player', expression: 'smile', position: 'right', active: false },
+      ],
+    },
+  ],
+
+  pot_tanaman: [
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Oke, kita olah botol plastik bersih yang kemarin kamu kumpulin. Pertama kita lepas dulu labelnya, terus dibilas lagi biar bener-bener bersih.',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: true },
+        { id: 'player', expression: 'neutral', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Kan kelihatannya udah kosong tuh, masih perlu dibilas lagi emang?',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: false },
+        { id: 'player', expression: 'thinking', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Perlu lah, biar gak ada sisa minuman manis atau susu yang malah ngundang semut sama jamur nanti. Nah ini kan udah bersih, sekarang pegangin sebentar biar kupotong sepertiga bagian atasnya—hati-hati tepinya tajam.',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: true },
+        { id: 'player', expression: 'thinking', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'O-Oke. Tapi, kok bagian bawah botolnya kamu bolongin segala? Nanti tanahnya pada keluar dong?',
+      chars: [
+        { id: 'raka', expression: 'serious', position: 'left', active: false },
+        { id: 'player', expression: 'surprise', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Justru ini bagian paling penting. Kalau bawahnya gak ada lubang drainase, air siraman bakal menggenang di dalam terus bikin akar tanaman busuk. Cuma lubangnya dibikin kecil-kecil aja biar tanah gak gampang hanyut atau cepet kering.',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+        { id: 'player', expression: 'surprise', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Masuk akal juga sih... Terus kerikil kecil sama sekam di sampingmu itu buat apa?',
+      chars: [
+        { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
+        { id: 'player', expression: 'thinking', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Kerikilnya kita taruh tipis di paling dasar biar tanah gak nyumbat lubang airnya. Baru di atasnya kita masukin campuran tanah, pupuk, sama sekam biar gembur dan akar gampang napas. Nah, sisain sekitar dua senti dari bibir pot ya biar pas disiram gak meluber.',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: true },
+        { id: 'player', expression: 'thinking', position: 'right', active: false },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Player',
+      text: 'Oke, tinggal masukin bibit tanamannya pelan-pelan...',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: false },
+        { id: 'player', expression: 'smile', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'product_bottle_pot',
+      transition: 'fade',
+      speaker: 'Player',
+      text: 'Wah, rapi banget jadinya! Kalau udah diisi tanah sama bibit begini gak keliatan kayak botol bekas lho.',
+      chars: [],
+    },
+    {
+      bg: 'product_bottle_pot',
+      speaker: 'Raka',
+      text: 'Lumayan banget kan? Daripada botol bersih numpuk di tempat sampah, mending jadi pot baru tanpa perlu beli.',
+      chars: [],
+    },
+    {
+      bg: 'outer_house',
+      transition: 'fade',
+      speaker: 'Player',
+      text: 'Astaga, ternyata bikin pot dari botol bekas aja ada ilmunya ya... Kirain beneran asal potong terus tancap tanaman doang.',
+      chars: [
+        { id: 'raka', expression: 'neutral', position: 'left', active: false },
+        { id: 'player', expression: 'awkward', position: 'right', active: true },
+      ],
+    },
+    {
+      bg: 'outer_house',
+      speaker: 'Raka',
+      text: 'Makanya jangan diremehin. Kalau caranya bener, tanamannya juga bakal awet hidupnya.',
+      chars: [
+        { id: 'raka', expression: 'smug-smile', position: 'left', active: true },
+        { id: 'player', expression: 'awkward', position: 'right', active: false },
+      ],
+    },
+  ],
+};
+
+export const GOOD_ENDING_STEPS = [
+  {
+    bg: 'outer_house',
+    transition: 'fade',
+    speaker: 'Player',
+    text: 'Hahhh... Akhirnya beres juga semuanya. Lumayan pegel juga, tapi liat hasilnya jadi puas banget.',
+    chars: [
+      { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
+      { id: 'player', expression: 'sigh', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Tuh kan, gak kerasa capeknya kalau udah jadi kayak gini. Halaman depan juga keliatan lebih hidup sekarang.',
+    chars: [
+      { id: 'raka', expression: 'normal-smile', position: 'left', active: true },
+      { id: 'player', expression: 'sigh', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Bener juga... Dulu rasanya sampah cuma benda yang pengen cepat-cepat dibuang biar gak kelihatan. Ternyata kalau dipilah dari awal, masih banyak yang bisa berguna lagi.',
+    chars: [
+      { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
+      { id: 'player', expression: 'smile', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Raka',
+    text: 'Benar sekali. Yaudah, lanjutin kebiasaan ini terus ya, gak cuma pas ada aturan Pak RT doang.',
+    chars: [
+      { id: 'raka', expression: 'smug-smile', position: 'left', active: true },
+      { id: 'player', expression: 'smile', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'outer_house',
+    speaker: 'Player',
+    text: 'Dih, kamu juga ikut bantuin lah, jangan cuma nyuruh doang.',
+    chars: [
+      { id: 'raka', expression: 'smug-smile', position: 'left', active: false },
+      { id: 'player', expression: 'awkward', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'good_ending',
+    transition: 'fade',
+    speaker: 'Monolog',
+    text: 'Pagi di komplek ini kembali terasa ringan. Jalanan yang dulu sering menyisakan bau tak sedap di dekat pagar kini kembali lengang, dinaungi udara bersih dan deretan pepohonan hijau di bawah langit yang cerah.',
+    chars: [],
+  },
+  {
+    bg: 'good_ending',
+    speaker: 'Monolog',
+    text: 'Keseharianku dan Raka sebenarnya masih sama—masih berkutat dengan kelas pagi, revisi tugas akhir, dan kebiasaan saling melempar ledekan di ruang tamu. Bedanya, ada satu kebiasaan kecil yang kini ikut menetap di dalam siklus itu.',
+    chars: [],
+  },
+  {
+    bg: 'good_ending',
+    speaker: 'Monolog',
+    text: 'Empat wadah di teras depan tidak lagi terasa seperti aturan yang merepotkan. Ketika setiap sisa rumah tangga diletakkan di tempat yang semestinya sejak awal, petugas tak perlu berhadapan dengan muatan yang rusak—dan sebagian darinya bahkan kembali menjadi sesuatu yang berguna di halaman kami sendiri.',
+    chars: [],
+  },
+  {
+    bg: 'good_ending',
+    speaker: 'Monolog',
+    text: 'Sekarang aku benar-benar mengerti: apa yang kita buang memang tak pernah benar-benar menghilang. Ia hanya berpindah wujud—dan kitalah yang menentukan apakah ia berakhir sebagai beban, atau justru kembali memberi manfaat.',
+    chars: [],
+  },
+  {
+    bg: 'good_ending',
+    speaker: 'Monolog',
+    text: 'Mungkin langkah kecil dari satu rumah kontrakan tak akan langsung mengubah seluruh kota dalam semalam. Tapi setidaknya, dari depan pagar ini, semuanya sudah mulai berjalan ke arah yang benar.',
+    chars: [],
+  },
+];
+
+export const BAD_ENDING_STEPS = [
+  {
+    bg: 'living_room',
+    transition: 'fade',
+    roomPopup: 'living_room',
+    speaker: 'Raka',
+    text: 'Eh, coba sini sebentar. Lihat berita lokal yang barusan rame di grup warga.',
+    chars: [
+      { id: 'raka', expression: 'serious', position: 'left', active: true },
+      { id: 'player', expression: 'neutral', position: 'right', active: false },
+    ],
+  },
   {
     bg: 'living_room',
     speaker: 'Player',
-    text: 'Syukurlah, kirain bakal dapet teguran lagi. Terus sampah organik sama botol plastik bersih yang kekumpul ini mau kita apain?',
+    text: 'Kenapa? Ada masalah apa emangnya?',
     chars: [
-      { id: 'raka', expression: 'normal-smile', position: 'left', active: false },
-      { id: 'player', expression: 'thinking', position: 'right', active: true },
+      { id: 'raka', expression: 'serious', position: 'left', active: false },
+      { id: 'player', expression: 'surprise', position: 'right', active: true },
     ],
   },
   {
     bg: 'living_room',
     speaker: 'Raka',
-    text: 'Minggu ke-2 ini giliran kita olah! Sisa organik bersih kita jadikan pupuk kompos atau pakan unggas, terus botol plastik bersihnya kita ubah jadi pot tanaman atau kerajinan.',
+    text: 'Tempat sortir wilayah kita ditutup sementara. Katanya kiriman sampah dari pemukiman terlalu banyak yang kecampur bahan berbahaya sama residu—termasuk laporan berulang dari blok komplek sini.',
     chars: [
-      { id: 'raka', expression: 'smug-smile', position: 'left', active: true },
-      { id: 'player', expression: 'smile', position: 'right', active: false },
+      { id: 'raka', expression: 'serious', position: 'left', active: true },
+      { id: 'player', expression: 'surprise', position: 'right', active: false },
     ],
+  },
+  {
+    bg: 'living_room',
+    speaker: 'Player',
+    text: 'Serius...? Padahal aku cuma beberapa kali keliru naruh wadahnya doang...',
+    chars: [
+      { id: 'raka', expression: 'serious', position: 'left', active: false },
+      { id: 'player', expression: 'awkward', position: 'right', active: true },
+    ],
+  },
+  {
+    bg: 'living_room',
+    speaker: 'Raka',
+    text: 'Justru hal kecil yang dianggap sepele dari satu rumah itu yang numpuk barengan di sana. Sekali tercemar, satu muatan penuh gak bisa diolah lagi dan ujung-ujungnya dibuang semua ke TPA.',
+    chars: [
+      { id: 'raka', expression: 'serious', position: 'left', active: true },
+      { id: 'player', expression: 'awkward', position: 'right', active: false },
+    ],
+  },
+  {
+    bg: 'bad_ending',
+    transition: 'fade',
+    speaker: 'Berita Lokal',
+    text: '[BERITA LOKAL] Akibat tingginya kontaminasi limbah B3 dan sampah tercampur dari sektor rumah tangga, fasilitas pengolahan setempat mengalami gagal olah. Seluruh muatan terpaksa dialihkan langsung ke tempat pembuangan akhir yang kian meluap, memicu pencemaran tanah dan udara di sekitar pemukiman.',
+    chars: [],
+  },
+  {
+    bg: 'bad_ending',
+    speaker: 'Monolog',
+    text: 'Dulu aku sempat mengira bahwa salah meletakkan satu atau dua benda ke wadah yang keliru bukanlah persoalan besar. Selama kantong sampah sudah diangkat dari depan pagar, urusannya terasa selesai begitu saja.',
+    chars: [],
+  },
+  {
+    bg: 'bad_ending',
+    speaker: 'Monolog',
+    text: 'Nyatanya, tidak ada satu pun dari sisa itu yang benar-benar lenyap. Di balik layar berita hari ini, gunung sampah terus meninggi tepat di sebelah pemukiman warga—dikeruk alat berat di bawah udara yang pekat dan berbau menyengat.',
+    chars: [],
+  },
+  {
+    bg: 'bad_ending',
+    speaker: 'Monolog',
+    text: 'Satu wadah yang keliru, satu barang yang dibuang tanpa sempat diperiksa ulang—semuanya bertemu di tempat yang sama, merusak muatan lain yang seharusnya masih bisa diolah dan diselamatkan.',
+    chars: [],
+  },
+  {
+    bg: 'bad_ending',
+    speaker: 'Monolog',
+    text: 'Kalimat di hari itu ternyata benar sejak awal: apa yang kita buang tak pernah benar-benar menghilang. Ketika kita gagal menjaga jalannya dari dalam rumah, lingkungan di sekitar kitalah yang akhirnya menanggung seluruh akibatnya.',
+    chars: [],
   },
 ];
 
