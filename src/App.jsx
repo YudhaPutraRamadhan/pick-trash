@@ -4,13 +4,17 @@ import { DAY_SCENARIOS, buildReportCutsceneSteps } from './data/scenarios.js';
 import {
   advanceToNextDay,
   buildEvaluationReport,
+  completeWeek2Route,
   continueAfterReport,
   createNewGameState,
   enterWeek2,
+  finishBadEndingCutscene,
   finishEveningDialogue,
+  finishGoodEndingCutscene,
   recordItemSort,
-  triggerBadEnding,
-  triggerWinEnding,
+  restartWeek2Workshop,
+  startWeek2Route,
+  triggerBadEndingCutscene,
 } from './utils/gameEngine.js';
 import { AUTO_SAVE_SLOT, saveGameToSlot } from './utils/storage.js';
 import MainMenu from './components/MainMenu.jsx';
@@ -147,6 +151,27 @@ export default function App() {
         };
       }
 
+      if (prev.phase === 'week2_cutscene') {
+        return completeWeek2Route({
+          ...prev,
+          conversationLog: updatedLog,
+        });
+      }
+
+      if (prev.phase === 'good_ending_cutscene') {
+        return finishGoodEndingCutscene({
+          ...prev,
+          conversationLog: updatedLog,
+        });
+      }
+
+      if (prev.phase === 'bad_ending_cutscene') {
+        return finishBadEndingCutscene({
+          ...prev,
+          conversationLog: updatedLog,
+        });
+      }
+
       return { ...prev, conversationLog: updatedLog };
     });
   }, []);
@@ -183,16 +208,6 @@ export default function App() {
 
       return updated;
     });
-  };
-
-  const handleUpdateWeek2 = (patch) => {
-    setGameState((prev) => ({
-      ...prev,
-      week2: {
-        ...prev.week2,
-        ...patch,
-      },
-    }));
   };
 
   // Debug handlers
@@ -242,7 +257,7 @@ export default function App() {
     setSelectedSpawn(null);
     setAutoPlay(false);
     setScreen('playing');
-    setGameState(triggerBadEnding(ensurePlayingState(), 'DEBUG_FORCED'));
+    setGameState(triggerBadEndingCutscene(ensurePlayingState(), 'DEBUG_FORCED'));
   };
 
   const renderStageContent = () => {
@@ -260,7 +275,10 @@ export default function App() {
       gameState.phase === 'prologue' ||
       gameState.phase === 'morning_dialogue' ||
       gameState.phase === 'evening_dialogue' ||
-      gameState.phase === 'week2_intro'
+      gameState.phase === 'week2_intro' ||
+      gameState.phase === 'week2_cutscene' ||
+      gameState.phase === 'good_ending_cutscene' ||
+      gameState.phase === 'bad_ending_cutscene'
     ) {
       const step = gameState.dialogueSteps?.[gameState.dialogueIndex];
       const isFinalRecap =
@@ -274,6 +292,15 @@ export default function App() {
           : `Minggu ${gameState.currentWeek} • Pagi Hari ke-${gameState.currentDay}`,
         evening_dialogue: `Minggu ${gameState.currentWeek} • Selesai Hari ke-${gameState.currentDay}`,
         week2_intro: 'Minggu ke-2 • Fase Pengolahan Sampah Bersih',
+        week2_cutscene: 'Minggu ke-2 • Workshop Pengolahan',
+        good_ending_cutscene:
+          step?.bg === 'good_ending'
+            ? 'Epilog • Lingkungan Terjaga'
+            : 'Minggu ke-2 • Halaman Depan',
+        bad_ending_cutscene:
+          step?.bg === 'bad_ending'
+            ? 'Berita Lokal • Krisis Lingkungan'
+            : `Minggu ${gameState.currentWeek} • Pagi Hari ke-${gameState.currentDay}`,
       };
       const tutorialSpawn = step?.showTutorialItem
         ? gameState.spawns.find((s) => s.itemId === step.showTutorialItem) || null
@@ -374,9 +401,8 @@ export default function App() {
       return (
         <Week2Workshop
           gameState={gameState}
-          onUpdateWeek2={handleUpdateWeek2}
-          onCompleteWeek2={() =>
-            setGameState((prev) => triggerWinEnding(prev))
+          onStartRoute={(routeId) =>
+            setGameState((prev) => startWeek2Route(prev, routeId))
           }
           onOpenSave={() => setSaveModalMode('save')}
           onReturnMenu={() => setScreen('menu')}
@@ -389,6 +415,9 @@ export default function App() {
         <EndingScreen
           gameState={gameState}
           onRestart={handleNewGame}
+          onReplayWeek2={() =>
+            setGameState((prev) => restartWeek2Workshop(prev))
+          }
           onReturnMenu={() => setScreen('menu')}
         />
       );

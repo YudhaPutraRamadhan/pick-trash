@@ -1,11 +1,14 @@
 import { TRASH_BY_ID, TRASH_CATEGORIES } from '../data/trashItems.js';
 import {
+  BAD_ENDING_STEPS,
   DAY_SCENARIOS,
+  GOOD_ENDING_STEPS,
   MAX_MISTAKES,
   PROLOGUE_SCENES,
   TOTAL_WEEK1_DAYS,
   WEEK2_GOALS,
   WEEK2_INTRO_STEPS,
+  WEEK2_ROUTE_STEPS,
   buildReportCutsceneSteps,
   generateDailySpawns,
 } from '../data/scenarios.js';
@@ -42,12 +45,14 @@ export function createNewGameState({ skipPrologue = false } = {}) {
     pendingReport: null,
     unreportedDaysQueue: [],
     reportedMistakesCount: 0,
+    badEndingMaxEvaluatedDay: null,
     spawns: day1Spawns,
     week2: {
-      organicProcessed: 0,
-      plasticProcessed: 0,
+      organicDone: false,
+      plasticDone: false,
       organicMethod: null,
       plasticMethod: null,
+      activeRoute: null,
       completedSteps: [],
     },
     analytics: {
@@ -211,6 +216,21 @@ export function advanceToNextDay(state) {
   if (nextDay > TOTAL_WEEK1_DAYS) {
     const day6Report = buildEvaluationReport(state.dailyHistory, 6);
     const newReported = state.reportedMistakesCount + day6Report.mistakes.length;
+
+    // Jika akumulasi kesalahan mencapai batas pada evaluasi Hari 6, skip adegan petugas -> langsung Bad Ending cutscene
+    if (newReported >= state.maxMistakes) {
+      return triggerBadEndingCutscene(
+        {
+          ...state,
+          reportedMistakesCount: newReported,
+          unreportedDaysQueue: [],
+          spawns: [],
+        },
+        'MISTAKES_LIMIT_REACHED',
+        { maxEvaluatedDay: 6 }
+      );
+    }
+
     const day6Steps = buildReportCutsceneSteps(day6Report, {
       mode: 'final_recap_first',
     });
@@ -251,6 +271,23 @@ export function advanceToNextDay(state) {
     const evalDay = nextDay - 2;
     const report = buildEvaluationReport(nextDailyHistory, evalDay);
     const updatedReported = state.reportedMistakesCount + report.mistakes.length;
+
+    // Jika akumulasi kesalahan terlapor mencapai batas maksimal, skip petugas & langsung Bad Ending cutscene
+    if (updatedReported >= state.maxMistakes) {
+      return triggerBadEndingCutscene(
+        {
+          ...state,
+          currentDay: nextDay,
+          currentRoom: 'living_room',
+          dailyHistory: nextDailyHistory,
+          spawns: nextSpawns,
+          reportedMistakesCount: updatedReported,
+          unreportedDaysQueue: [],
+        },
+        'MISTAKES_LIMIT_REACHED',
+        { maxEvaluatedDay: evalDay }
+      );
+    }
 
     const reportCutscene = buildReportCutsceneSteps(report, {
       mode: nextDay === 3 ? 'day3' : 'short',
@@ -309,35 +346,32 @@ export function advanceToNextDay(state) {
  * Dipanggil setelah pemain menyelesaikan cutscene Laporan Evaluasi Petugas (checkLoseAfterStep).
  */
 export function continueAfterReport(state) {
-  const now = new Date().toISOString();
-
   if (state.reportedMistakesCount >= state.maxMistakes) {
-    return {
-      ...state,
-      phase: 'bad_ending',
-      pendingReport: null,
-      dialogueSteps: [],
-      dialogueIndex: 0,
-      analytics: {
-        ...state.analytics,
-        finishedAt: now,
-        outcome: 'LOSE',
-      },
-      sessionLogs: [
-        ...state.sessionLogs,
-        {
-          timestamp: now,
-          type: 'BAD_ENDING_TRIGGERED',
-          totalMistakes: state.totalMistakes,
-        },
-      ],
-    };
+    const fallbackMaxEval =
+      state.badEndingMaxEvaluatedDay ??
+      (state.currentDay >= 3 ? state.currentDay - 2 : state.currentDay);
+    return triggerBadEndingCutscene(state, 'MISTAKES_LIMIT_REACHED', {
+      maxEvaluatedDay: fallbackMaxEval,
+    });
   }
 
   if (state.unreportedDaysQueue && state.unreportedDaysQueue.length > 0) {
     const [nextEvalDay, ...restQueue] = state.unreportedDaysQueue;
     const report = buildEvaluationReport(state.dailyHistory, nextEvalDay);
     const updatedReported = state.reportedMistakesCount + report.mistakes.length;
+
+    if (updatedReported >= state.maxMistakes) {
+      return triggerBadEndingCutscene(
+        {
+          ...state,
+          unreportedDaysQueue: restQueue,
+          reportedMistakesCount: updatedReported,
+        },
+        'MISTAKES_LIMIT_REACHED',
+        { maxEvaluatedDay: nextEvalDay }
+      );
+    }
+
     const nextReportSteps = buildReportCutsceneSteps(report, {
       mode: 'final_recap_second',
     });
@@ -378,11 +412,11 @@ export function continueAfterReport(state) {
 export function enterWeek2(state, { skipIntro = false } = {}) {
   const now = new Date().toISOString();
   const organicAvailable = Math.max(
-    WEEK2_GOALS.organicTarget,
+    1,
     state.cleanRecyclables.organic
   );
   const plasticAvailable = Math.max(
-    WEEK2_GOALS.plasticBottleTarget,
+    1,
     state.cleanRecyclables.plasticBottle
   );
 
@@ -400,10 +434,11 @@ export function enterWeek2(state, { skipIntro = false } = {}) {
       plasticBottle: plasticAvailable,
     },
     week2: {
-      organicProcessed: 0,
-      plasticProcessed: 0,
+      organicDone: false,
+      plasticDone: false,
       organicMethod: null,
       plasticMethod: null,
+      activeRoute: null,
       completedSteps: [],
     },
     sessionLogs: [
@@ -417,12 +452,158 @@ export function enterWeek2(state, { skipIntro = false } = {}) {
   };
 }
 
-export function triggerBadEnding(state, reason = 'DEBUG_FORCED') {
+export function startWeek2Route(state, routeId) {
+  const steps = WEEK2_ROUTE_STEPS[routeId];
+  if (!steps || steps.length === 0) return state;
+
+  const isOrganic = routeId === 'pupuk_kompos' || routeId === 'pakan_unggas';
+  if (isOrganic && state.week2?.organicDone) return state;
+  if (routeId === 'pot_tanaman' && state.week2?.plasticDone) return state;
+
+  return {
+    ...state,
+    phase: 'week2_cutscene',
+    dialogueSteps: steps,
+    dialogueIndex: 0,
+    week2: {
+      ...state.week2,
+      activeRoute: routeId,
+    },
+  };
+}
+
+export function completeWeek2Route(state) {
+  const now = new Date().toISOString();
+  const routeId = state.week2?.activeRoute;
+  if (!routeId) {
+    return {
+      ...state,
+      phase: 'week2_workshop',
+      dialogueSteps: [],
+      dialogueIndex: 0,
+    };
+  }
+
+  const labelMap = {
+    pupuk_kompos: 'Organik -> Pupuk Kompos',
+    pakan_unggas: 'Organik -> Pakan Unggas',
+    pot_tanaman: 'Botol Plastik -> Pot Tanaman',
+  };
+
+  const isOrganic = routeId === 'pupuk_kompos' || routeId === 'pakan_unggas';
+  const nextWeek2 = {
+    ...state.week2,
+    organicDone: isOrganic ? true : Boolean(state.week2?.organicDone),
+    organicMethod: isOrganic ? routeId : state.week2?.organicMethod,
+    plasticDone: routeId === 'pot_tanaman' ? true : Boolean(state.week2?.plasticDone),
+    plasticMethod:
+      routeId === 'pot_tanaman' ? 'pot_tanaman' : state.week2?.plasticMethod,
+    activeRoute: null,
+    completedSteps: [
+      ...(state.week2?.completedSteps || []),
+      labelMap[routeId] || routeId,
+    ],
+  };
+
+  const nextLogs = [
+    ...state.sessionLogs,
+    {
+      timestamp: now,
+      type: 'WEEK2_ROUTE_COMPLETED',
+      route: routeId,
+      detail: labelMap[routeId] || routeId,
+    },
+  ];
+
+  // Jika rute organik (kompos atau pakan) dan botol plastik (pot tanaman) sudah selesai, masuk Good Ending cutscene
+  if (nextWeek2.organicDone && nextWeek2.plasticDone) {
+    return {
+      ...state,
+      week2: nextWeek2,
+      phase: 'good_ending_cutscene',
+      dialogueSteps: GOOD_ENDING_STEPS,
+      dialogueIndex: 0,
+      analytics: {
+        ...state.analytics,
+        finishedAt: now,
+        outcome: 'WIN',
+      },
+      sessionLogs: [
+        ...nextLogs,
+        {
+          timestamp: now,
+          type: 'WIN_ENDING_TRIGGERED',
+        },
+      ],
+    };
+  }
+
+  return {
+    ...state,
+    week2: nextWeek2,
+    phase: 'week2_workshop',
+    dialogueSteps: [],
+    dialogueIndex: 0,
+    sessionLogs: nextLogs,
+  };
+}
+
+export function restartWeek2Workshop(state) {
   const now = new Date().toISOString();
   return {
     ...state,
-    phase: 'bad_ending',
+    currentWeek: 2,
+    currentRoom: 'outer_house',
+    phase: 'week2_workshop',
+    dialogueSteps: [],
+    dialogueIndex: 0,
     pendingReport: null,
+    week2: {
+      organicDone: false,
+      plasticDone: false,
+      organicMethod: null,
+      plasticMethod: null,
+      activeRoute: null,
+      completedSteps: [],
+    },
+    analytics: {
+      ...state.analytics,
+      finishedAt: null,
+      outcome: null,
+    },
+    sessionLogs: [
+      ...state.sessionLogs,
+      {
+        timestamp: now,
+        type: 'RESTART_WEEK_2_CHECKPOINT',
+        detail: 'Mengulang Workshop Minggu ke-2 dari checkpoint',
+      },
+    ],
+  };
+}
+
+export function finishGoodEndingCutscene(state) {
+  return {
+    ...state,
+    phase: 'win_ending',
+    dialogueSteps: [],
+    dialogueIndex: 0,
+  };
+}
+
+export function triggerBadEndingCutscene(
+  state,
+  reason = 'MISTAKES_LIMIT_REACHED',
+  { maxEvaluatedDay = null, skipCutscene = false } = {}
+) {
+  const now = new Date().toISOString();
+  return {
+    ...state,
+    phase: skipCutscene ? 'bad_ending' : 'bad_ending_cutscene',
+    dialogueSteps: skipCutscene ? [] : BAD_ENDING_STEPS,
+    dialogueIndex: 0,
+    pendingReport: null,
+    badEndingMaxEvaluatedDay: maxEvaluatedDay ?? state.badEndingMaxEvaluatedDay ?? null,
     analytics: {
       ...state.analytics,
       finishedAt: now,
@@ -434,9 +615,25 @@ export function triggerBadEnding(state, reason = 'DEBUG_FORCED') {
         timestamp: now,
         type: 'BAD_ENDING_TRIGGERED',
         reason,
+        reportedMistakesCount: state.reportedMistakesCount,
+        totalMistakes: state.totalMistakes,
+        maxEvaluatedDay,
       },
     ],
   };
+}
+
+export function finishBadEndingCutscene(state) {
+  return {
+    ...state,
+    phase: 'bad_ending',
+    dialogueSteps: [],
+    dialogueIndex: 0,
+  };
+}
+
+export function triggerBadEnding(state, reason = 'DEBUG_FORCED') {
+  return triggerBadEndingCutscene(state, reason, { skipCutscene: false });
 }
 
 export function triggerWinEnding(state) {
@@ -444,6 +641,8 @@ export function triggerWinEnding(state) {
   return {
     ...state,
     phase: 'win_ending',
+    dialogueSteps: [],
+    dialogueIndex: 0,
     analytics: {
       ...state.analytics,
       finishedAt: now,
@@ -457,6 +656,21 @@ export function triggerWinEnding(state) {
       },
     ],
   };
+}
+
+export function getEvaluatedMistakesForEnding(gameState) {
+  const history = gameState?.dailyHistory || {};
+  const maxDay =
+    gameState?.badEndingMaxEvaluatedDay ?? gameState?.currentDay ?? 7;
+
+  return Object.keys(history)
+    .map((dayStr) => Number(dayStr))
+    .filter((dayNum) => Number.isFinite(dayNum) && dayNum <= maxDay)
+    .sort((a, b) => a - b)
+    .flatMap((dayNum) => {
+      const mistakes = history[String(dayNum)]?.mistakes || [];
+      return mistakes.map((m) => ({ day: dayNum, ...m }));
+    });
 }
 
 export { PROLOGUE_SCENES, WEEK2_GOALS };

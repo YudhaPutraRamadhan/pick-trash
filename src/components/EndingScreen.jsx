@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { SCENE_BACKGROUNDS } from '../data/rooms.js';
-import { WEEK2_GOALS } from '../data/scenarios.js';
+import { getEvaluatedMistakesForEnding } from '../utils/gameEngine.js';
 import { buildAnalyticsPayload, downloadJsonLog } from '../utils/storage.js';
 
-export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
+export default function EndingScreen({
+  gameState,
+  onRestart,
+  onReplayWeek2,
+  onReturnMenu,
+}) {
   const [copied, setCopied] = useState(false);
   const isWin = gameState.phase === 'win_ending';
 
@@ -19,15 +24,10 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
     ? SCENE_BACKGROUNDS.product_poultry_feed
     : SCENE_BACKGROUNDS.product_compost;
 
-  const plasticMethodLabel =
-    gameState.week2?.plasticMethod === 'kerajinan'
-      ? 'Kerajinan Botol'
-      : 'Pot Tanaman';
-
-  const organicCount =
-    gameState.week2?.organicProcessed || WEEK2_GOALS.organicTarget;
-  const plasticCount =
-    gameState.week2?.plasticProcessed || WEEK2_GOALS.plasticBottleTarget;
+  const evaluatedMistakes = isWin ? [] : getEvaluatedMistakesForEnding(gameState);
+  const shownMistakeCount = isWin
+    ? gameState.totalMistakes
+    : gameState.reportedMistakesCount || evaluatedMistakes.length;
 
   const handleDownload = () => {
     downloadJsonLog(gameState);
@@ -50,7 +50,7 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
       style={{ backgroundImage: `url(${bgUrl})` }}
     >
       <div className="ending-scrim" />
-      <div className="ending-card">
+      <div className={`ending-card ${isWin ? 'win-card' : 'lose-card'}`}>
         <span className={`ending-badge ${isWin ? 'win' : 'lose'}`}>
           {isWin ? 'GOOD ENDING • SIKLUS BERHASIL' : 'BAD ENDING • BERITA PENCEMARAN'}
         </span>
@@ -64,7 +64,7 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
         <p className="ending-desc">
           {isWin
             ? 'Selama dua minggu, lingkungan rumah dan sekitar tetap bersih dan hijau tanpa melampaui batas kontaminasi. Sampah bersih berhasil diolah menjadi produk ramah lingkungan.'
-            : `Akumulasi kesalahan pemilahan mencapai ${gameState.totalMistakes} dari batas maksimal ${gameState.maxMistakes}. Kontaminasi di fasilitas sortir membuat pengolahan gagal dan memicu berita pencemaran B3/lingkungan.`}
+            : `Akumulasi kesalahan pemilahan yang terlapor mencapai batas maksimal (${shownMistakeCount} / ${gameState.maxMistakes}). Kontaminasi berulang membuat fasilitas sortir gagal mengolah muatan dan memicu pencemaran B3/lingkungan.`}
         </p>
 
         {isWin && (
@@ -73,23 +73,51 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
               <img src={organicImg} alt={organicMethodLabel} />
               <div>
                 <span className="product-label">Produk Olahan Organik</span>
-                <strong>
-                  {organicCount}x {organicMethodLabel}
-                </strong>
+                <strong>{organicMethodLabel}</strong>
               </div>
             </div>
             <div className="product-chip blue with-photo">
               <img
                 src={SCENE_BACKGROUNDS.product_bottle_pot}
-                alt={plasticMethodLabel}
+                alt="Pot Tanaman"
               />
               <div>
                 <span className="product-label">Produk Olahan Botol Plastik</span>
-                <strong>
-                  {plasticCount}x {plasticMethodLabel}
-                </strong>
+                <strong>Pot Tanaman</strong>
               </div>
             </div>
+          </div>
+        )}
+
+        {!isWin && (
+          <div className="ending-mistakes-box">
+            <div className="ending-mistakes-head">
+              <strong>Rincian Kesalahan & Dampak Kontaminasi</strong>
+              <span>{evaluatedMistakes.length} Catatan</span>
+            </div>
+            {evaluatedMistakes.length === 0 ? (
+              <p className="ending-mistakes-empty">
+                Simulasi pencemaran dipicu langsung melalui mode pengujian (belum ada
+                catatan item salah yang terevaluasi).
+              </p>
+            ) : (
+              <div className="ending-mistakes-list">
+                {evaluatedMistakes.map((m, idx) => (
+                  <div key={`${m.day}-${m.itemId}-${idx}`} className="mistake-card compact">
+                    <div className="mistake-card-head">
+                      <strong>
+                        Hari {m.day} • {m.itemName}
+                      </strong>
+                      <span>
+                        Dibuang ke <em>{m.chosenLabel}</em> (seharusnya{' '}
+                        <strong>{m.expectedLabel}</strong>)
+                      </span>
+                    </div>
+                    <p>{m.impact}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -99,9 +127,9 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
             <strong>{payload.durationSeconds} detik</strong>
           </div>
           <div className="stat-box">
-            <span>Total Kesalahan</span>
+            <span>{isWin ? 'Total Kesalahan' : 'Kesalahan Terlapor'}</span>
             <strong>
-              {gameState.totalMistakes} / {gameState.maxMistakes}
+              {shownMistakeCount} / {gameState.maxMistakes}
             </strong>
           </div>
           <div className="stat-box">
@@ -122,6 +150,11 @@ export default function EndingScreen({ gameState, onRestart, onReturnMenu }) {
         </div>
 
         <div className="ending-nav-row">
+          {isWin && onReplayWeek2 && (
+            <button type="button" className="btn-hud" onClick={onReplayWeek2}>
+              Coba Rute Organik Lain (Minggu 2)
+            </button>
+          )}
           <button type="button" className="btn-hud" onClick={onRestart}>
             Main Lagi (New Game)
           </button>

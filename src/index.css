@@ -1215,13 +1215,33 @@ button:disabled {
 .workshop-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(9, 13, 22, 0.68);
+  background: rgba(9, 13, 22, 0.72);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1em;
-  padding: 3.5em 2em 1.5em;
+  gap: 0.9em;
+  padding: 3.4em 2em 1.4em;
+}
+
+.workshop-header-note {
+  width: min(94%, 880px);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  padding: 0.8em 1.2em;
+  text-align: center;
+}
+
+.workshop-header-note h2 {
+  font-size: 1.18em;
+  margin-bottom: 0.25em;
+}
+
+.workshop-header-note p {
+  font-size: 0.86em;
+  color: #cbd5e1;
+  line-height: 1.4;
 }
 
 .workshop-grid {
@@ -1232,18 +1252,37 @@ button:disabled {
 }
 
 .workshop-card {
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 12px;
   padding: 1em 1.15em;
   display: flex;
   flex-direction: column;
-  gap: 0.55em;
+  gap: 0.58em;
+  transition: border-color 0.2s ease;
+}
+
+.workshop-card.completed {
+  border-color: rgba(74, 222, 128, 0.65);
+}
+
+.workshop-card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.badge-pill.done {
+  background: rgba(22, 163, 74, 0.28);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.55);
 }
 
 .workshop-photo {
   width: 100%;
-  height: 118px;
+  height: 132px;
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.3);
@@ -1262,6 +1301,7 @@ button:disabled {
 .method-selector {
   display: flex;
   gap: 0.5em;
+  margin-top: auto;
 }
 
 .method-btn {
@@ -1270,7 +1310,7 @@ button:disabled {
   color: #cbd5e1;
   border: 1px solid rgba(148, 163, 184, 0.3);
   border-radius: 6px;
-  padding: 0.5em;
+  padding: 0.52em;
   font-size: 0.84em;
   font-weight: 600;
 }
@@ -1279,6 +1319,11 @@ button:disabled {
   background: rgba(37, 99, 235, 0.35);
   border-color: #60a5fa;
   color: #ffffff;
+}
+
+.method-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
 }
 
 .progress-bar-wrap {
@@ -1328,13 +1373,15 @@ button:disabled {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(88%, 680px);
-  background: rgba(15, 23, 42, 0.92);
+  width: min(90%, 720px);
+  max-height: 92%;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.93);
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 14px;
-  padding: 1.7em 2em;
+  padding: 1.45em 1.85em;
   text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
 }
 
 .ending-badge {
@@ -1344,7 +1391,7 @@ button:disabled {
   letter-spacing: 0.05em;
   padding: 0.32em 0.85em;
   border-radius: 999px;
-  margin-bottom: 0.6em;
+  margin-bottom: 0.55em;
 }
 
 .ending-badge.win {
@@ -1360,22 +1407,65 @@ button:disabled {
 }
 
 .ending-card h1 {
-  font-size: 1.55em;
-  margin-bottom: 0.45em;
+  font-size: 1.48em;
+  margin-bottom: 0.4em;
 }
 
 .ending-desc {
-  font-size: 0.9em;
+  font-size: 0.88em;
   color: #cbd5e1;
-  line-height: 1.5;
-  margin-bottom: 1.15em;
+  line-height: 1.48;
+  margin-bottom: 1em;
+}
+
+.ending-mistakes-box {
+  text-align: left;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 10px;
+  padding: 0.75em 0.9em;
+  margin-bottom: 0.95em;
+}
+
+.ending-mistakes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: 0.84em;
+  color: #fecaca;
+  margin-bottom: 0.5em;
+}
+
+.ending-mistakes-head span {
+  font-size: 0.9em;
+  color: #fca5a5;
+}
+
+.ending-mistakes-empty {
+  font-size: 0.82em;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.ending-mistakes-list {
+  max-height: 145px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  padding-right: 0.25em;
+}
+
+.mistake-card.compact {
+  padding: 0.52em 0.75em;
 }
 
 .ending-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.7em;
-  margin-bottom: 1.2em;
+  margin-bottom: 1em;
 }
 
 .ending-products {
