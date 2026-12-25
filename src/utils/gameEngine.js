@@ -1,4 +1,8 @@
-import { TRASH_BY_ID, TRASH_CATEGORIES } from '../data/trashItems.js';
+import {
+  TRASH_BY_ID,
+  TRASH_CATEGORIES,
+  getContaminationImpact,
+} from '../data/trashItems.js';
 import {
   BAD_ENDING_STEPS,
   DAY_SCENARIOS,
@@ -105,7 +109,7 @@ export function recordItemSort(state, spawnId, chosenCategory, { advanceEveningI
           expectedLabel: TRASH_CATEGORIES[item.category]?.label || item.category,
           chosenCategory,
           chosenLabel,
-          impact: item.contaminationImpact,
+          impact: getContaminationImpact(item, chosenCategory),
         },
       ];
 
